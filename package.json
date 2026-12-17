@@ -1,0 +1,8 @@
+{
+  "name": "partssos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hyperlocal spare-parts request and supplier matching demo",
+  "scripts": { "start": "node api/server.js" },
+  "engines": { "node": ">=18" }
+}
