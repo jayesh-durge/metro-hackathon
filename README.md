@@ -12,6 +12,15 @@ npm start
 
 Open http://localhost:3000. The demo stores data in memory, so restarting the server resets it.
 
+## 2-minute demo walkthrough
+
+1. Start the app and enter `SKF 6205 bearing, line 2 stopped, need within 2 hours` in the request box.
+2. Select **Review request**. Check the exact text that will be shared with suppliers, then choose **Send to suppliers**.
+3. In the new request, use **Yes** for one nearby supplier and **No** for another. These controls record simulated replies; they do not send messages. A Yes reply uses the sample quote of ₹450 and 30 minutes.
+4. Choose **Choose this supplier** on the Yes reply you want. The selected supplier, distance, and confirmed status appear on the request card.
+
+For a recovery path, record **No** for every supplier and explain that the request remains open until a supplier responds. The pilot concept would widen the search radius after a timeout; this starter does not yet run a real timer or contact suppliers.
+
 ## What's included
 
 - Responsive dashboard with request form, request list, supplier response controls, and summary metrics.
@@ -41,4 +50,4 @@ See [docs/contracts.md](docs/contracts.md) before changing interfaces shared acr
 
 ## Current demo limitations
 
-Data is in-memory and sample-only. AI extraction, distance, delivery, and supplier replies are simulated. Do not use this demo to make real purchasing or safety decisions.
+Data is in-memory and sample-only. Supplier replies and the ₹450/30-minute quote are simulated. The pre-send readback mirrors the deterministic offline parser for convenience; the original text is sent and the server returns its parsed result. Keep the browser preview aligned if the parser changes. The starter does not send WhatsApp messages, book delivery, widen the radius on a timer, or use a live AI service. Do not use it to make real purchasing or safety decisions.

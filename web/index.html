@@ -1,24 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f1"><title>PartsSOS | Local parts, faster</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="PartsSOS helps industrial teams find urgent spare parts from nearby suppliers.">
+  <title>PartsSOS | Find parts nearby</title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">P</span><span>Parts<span class="brand-accent">SOS</span><small>LOCAL INDUSTRIAL NETWORK</small></span></a><span class="pilot"><i></i> NAGPUR PILOT</span></header>
-  <main>
-    <section class="hero"><div><p class="eyebrow">WHEN A LINE STOPS, EVERY MINUTE COUNTS</p><h1>Find the part.<br><em>Get moving.</em></h1><p class="intro">Reach nearby suppliers and repair shops in one request. No catalogue search. No cold calling.</p></div><div class="hero-note"><span class="note-icon">↗</span><strong>Built for urgent<br>industrial parts</strong><small>Hingna · Butibori · MIHAN</small></div></section>
-    <section class="metrics" aria-label="Pilot metrics"><article><span>OPEN REQUESTS</span><strong id="metric-open">0</strong></article><article><span>SUPPLIER YES REPLIES</span><strong id="metric-matches">0</strong></article><article><span>LOCAL SUPPLIERS</span><strong id="metric-suppliers">—</strong></article><article class="metric-live"><span>NETWORK STATUS</span><strong><i></i> Ready</strong></article></section>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PartsSOS home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>Parts<span class="brand-accent">SOS</span><small>LOCAL INDUSTRIAL NETWORK</small></span>
+    </a>
+    <span class="pilot"><i aria-hidden="true"></i> NAGPUR PILOT</span>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">WHEN A LINE STOPS, EVERY MINUTE COUNTS</p>
+        <h1 id="hero-title">Find the part.<br><em>Get moving.</em></h1>
+        <p class="intro">Reach nearby suppliers and repair shops in one request. No catalogue search. No cold calling.</p>
+      </div>
+      <aside class="hero-note" aria-label="Pilot coverage">
+        <span class="note-icon" aria-hidden="true">↗</span>
+        <strong>Built for urgent<br>industrial parts</strong>
+        <small>Hingna · Butibori · MIHAN</small>
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="Demo network summary" aria-live="polite">
+      <article><span>OPEN REQUESTS</span><strong id="metric-open">—</strong></article>
+      <article><span>SUPPLIER YES REPLIES</span><strong id="metric-matches">—</strong></article>
+      <article><span>LOCAL SUPPLIERS</span><strong id="metric-suppliers">—</strong></article>
+      <article class="metric-live"><span>NETWORK STATUS</span><strong id="network-status"><i aria-hidden="true"></i> Connecting</strong></article>
+    </section>
+
     <div class="workspace">
-      <section class="panel request-panel"><div class="section-heading"><div><p class="eyebrow">01 / CREATE REQUEST</p><h2>What do you need?</h2></div><span class="step-number">01</span></div>
-        <form id="request-form"><label for="part-message">Describe the part and how urgent it is</label><textarea id="part-message" rows="3" maxlength="500" placeholder="e.g. SKF 6205 bearing, line 2 stopped, need within 2 hours" required></textarea><div class="form-foot"><span>Part name, size, brand, or a plain description</span><button type="submit">Ping nearby suppliers <b>→</b></button></div><p class="form-error" id="form-error" role="alert"></p></form>
-        <div class="coverage"><span class="coverage-icon">◎</span><div><strong>Searching your local network</strong><small>Verified dealers and repair shops within 15 km</small></div><span class="coverage-count" id="coverage-count">…</span></div>
-        <div class="supplier-preview"><p class="eyebrow">IN YOUR NETWORK</p><div id="supplier-list" class="supplier-list"><span class="muted">Loading local suppliers…</span></div></div>
+      <section class="panel request-panel" aria-labelledby="request-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / CREATE REQUEST</p><h2 id="request-heading">What do you need?</h2></div>
+          <span class="step-number" aria-hidden="true">01</span>
+        </div>
+        <form id="request-form" novalidate>
+          <label for="part-message">Describe the part and the situation</label>
+          <textarea id="part-message" rows="3" maxlength="500" placeholder="For example: SKF 6205 bearing, line 2 stopped, need within 2 hours" aria-describedby="message-help" required></textarea>
+          <div class="form-foot">
+            <span id="message-help">Include a part number, brand, or plain description.</span>
+            <button type="submit" id="review-button">Review request <b aria-hidden="true">→</b></button>
+          </div>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+        <section id="request-review" class="review-card" aria-labelledby="review-heading" hidden>
+          <p class="eyebrow">CHECK BEFORE SENDING</p>
+          <h3 id="review-heading">Your request</h3>
+          <div class="extraction-preview" aria-label="PartsSOS intake preview">
+            <div><span>PART DESCRIPTION</span><strong id="preview-part"></strong></div>
+            <div><span>URGENCY</span><strong id="preview-urgency"></strong></div>
+          </div>
+          <p id="review-message" class="review-message"></p>
+          <p class="review-help">Check this automatic readback and the original message. Suppliers in the 15 km demo network receive the original description.</p>
+          <div class="review-actions">
+            <button type="button" class="secondary-button" id="edit-request">Edit</button>
+            <button type="button" class="primary-button" id="send-request">Send to suppliers <b aria-hidden="true">→</b></button>
+          </div>
+        </section>
+        <div class="coverage">
+          <span class="coverage-icon" aria-hidden="true">◎</span>
+          <div><strong>Local supplier network</strong><small>Sample suppliers within 15 km of the demo factory</small></div>
+          <span class="coverage-count" id="coverage-count">Loading…</span>
+        </div>
+        <div class="supplier-preview">
+          <p class="eyebrow">IN THIS DEMO NETWORK</p>
+          <div id="supplier-list" class="supplier-list"><span class="muted">Loading suppliers…</span></div>
+        </div>
       </section>
-      <section class="panel requests-panel"><div class="section-heading"><div><p class="eyebrow">02 / LIVE ACTIVITY</p><h2>Parts requests</h2></div><span class="live-label"><i></i> LIVE DEMO</span></div><div id="requests-list" class="requests-list"><div class="empty-state"><span>⌁</span><strong>Nothing in motion yet</strong><p>Create a request to start the local supplier search.</p></div></div></section>
+
+      <section class="panel requests-panel" aria-labelledby="activity-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / LIVE ACTIVITY</p><h2 id="activity-heading">Parts requests</h2></div>
+          <span class="live-label"><i aria-hidden="true"></i> DEMO</span>
+        </div>
+        <div id="activity-message" class="activity-message" role="status" aria-live="polite" hidden></div>
+        <div id="requests-list" class="requests-list" aria-live="polite" aria-busy="true">
+          <div class="empty-state"><span aria-hidden="true">⌁</span><strong>Loading requests…</strong></div>
+        </div>
+      </section>
     </div>
-    <footer><span>PARTSSOS <b>·</b> HYPERLOCAL INDUSTRIAL NETWORK</span><span>Demo prototype · supplier replies are simulated</span></footer>
-  </main><script src="/app.js" defer></script>
+    <footer><span>PARTSSOS <b>·</b> HYPERLOCAL INDUSTRIAL NETWORK</span><span>Prototype · sample suppliers and simulated replies</span></footer>
+  </main>
 </body>
 </html>
