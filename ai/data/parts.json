@@ -1,0 +1,13 @@
+{
+  "bearing": ["bearing", "bearings", "brg", "brgs"],
+  "timing belt": ["timing belt", "timing belts"],
+  "belt": ["belt", "belts"],
+  "proximity sensor": ["proximity sensor", "proximity sensors"],
+  "sensor": ["sensor", "sensors"],
+  "pneumatic valve": ["pneumatic valve", "pneumatic valves"],
+  "valve": ["valve", "valves"],
+  "bolt": ["bolt", "bolts"],
+  "motor": ["motor", "motors"],
+  "pump": ["pump", "pumps"],
+  "seal": ["seal", "seals"]
+}
