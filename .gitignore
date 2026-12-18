@@ -1,4 +1,14 @@
+# Local environment settings
 .env
-.DS_Store
+.env.*
+!.env.example
+
+# Dependencies, logs and test coverage
 node_modules/
 npm-debug.log*
+*.log
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db

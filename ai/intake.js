@@ -1,11 +1,18 @@
-// Replaceable deterministic fallback. Keep the exported contract stable for the API.
+const { cleanRequest, readMessage } = require('./parsers/request');
+const { identifyPart } = require('./parsers/part');
+const { normalizePart, normalizedKey } = require('./normalization/normalizePart');
+const { parseTiming } = require('./parsers/urgency');
+const { assess } = require('./utils/confidence');
+
 function extractPartRequest(message) {
-  const text = String(message || '').trim();
-  const urgency = /urgent|line down|stopped|shutdown|asap|2 hours/i.test(text) ? 'urgent' : 'normal';
-  const partText = text.replace(/(?:line|machine)\s*\d+\s*(?:is\s*)?(?:down|stopped)?/ig, '').trim();
-  return { partText: partText || text, normalizedPart: normalizePart(partText || text), urgency, confidence: text ? 0.62 : 0 };
-}
-function normalizePart(value) {
-  return String(value).toLowerCase().replace(/\b(skf|urgent|need|please|asap)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const text = readMessage(message);
+  const timing = parseTiming(text);
+  const cleaned = cleanRequest(text.replace(timing.requestedDeadline ?? '', ''));
+  const count = cleaned.match(/^(\d{1,3})\s+(?:pcs?\s+)?(?!mm\b|cm\b|inches?\b|inch\b|v(?:ac|dc)?\b|hp\b|x\b)(?=[a-z]|[1267]\d{3})/i);
+  const partText = count ? cleaned.slice(count[0].length) : cleaned;
+  const part = identifyPart(partText);
+  return { partText: partText || text, ...part, normalizedPart: normalizedKey(partText, part),
+    quantity: count ? Number(count[1]) : null,
+    ...timing, ...assess(part, text) };
 }
 module.exports = { extractPartRequest, normalizePart };
