@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in · PartsSOS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/access.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header></header>
+  <main id="main">
+    <div class="wrap access panel">
+      <div class="art" aria-hidden="true"></div>
+      <section>
+        <span class="inline"><i data-icon="pin"></i> Nagpur pilot</span>
+        <h1>Sign in</h1>
+        <p>Use the sample email and PIN below. Please leave personal credentials out of this demo.</p>
+        <div class="identity mono">demo@partssos.example · PIN 6205</div>
+        <form autocomplete="off">
+          <label for="email">Demo email</label>
+          <input id="email" type="email" required autocomplete="off" placeholder="demo@partssos.example">
+          <label for="pin">Demo PIN</label>
+          <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Four digits" autocomplete="off">
+          <p role="alert"></p>
+          <button>Sign in <i data-icon="arrow"></i></button>
+        </form>
+        <a href="/login.html">Use one-click demo login</a>
+        <p class="muted">Demo only. This tab remembers your sign-in. All demo users share the same requests.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap row"><strong>PartsSOS</strong><span>Nagpur pilot · Fictional suppliers and simulated quotes</span></div></footer>
+</body>
+</html>

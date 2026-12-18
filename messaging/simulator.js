@@ -1,16 +1,17 @@
 const { businesses } = require('../db/seed');
 const stock = require('../db/stock.json');
-const { normalizePart } = require('../ai/intake');
+const { normalizePart, extractPartRequest } = require('../ai/intake');
 
 const businessById = new Map(businesses.map((business) => [business.id, business]));
 
 function normalizeFixtureTerm(value) {
-  return normalizePart(value).replace(/\bneed\b/g, '').replace(/\s+/g, ' ').trim();
+  return normalizePart(value).toLowerCase().replace(/^[:\s]*(?:for\s+)?(?:an?\s+)?/, '')
+    .replace(/\b(belt|sensor|valve)s\b/g, '$1').replace(/[-,/\s]+/g, ' ').trim();
 }
 
-function hasRequestedPart(requestedPart, stockItem) {
-  const requested = ' ' + normalizeFixtureTerm(requestedPart) + ' ';
-  return stockItem.matchTerms.some((term) => requested.includes(' ' + normalizeFixtureTerm(term) + ' '));
+function hasRequestedPart(requested, stockItem) {
+  const names = [stockItem.partName, stockItem.normalizedPart, ...stockItem.matchTerms];
+  return names.some(term => normalizeFixtureTerm(term) === requested);
 }
 
 function simulateReplies({ request, suppliers } = {}) {
@@ -23,6 +24,9 @@ function simulateReplies({ request, suppliers } = {}) {
     throw new TypeError('request must include normalizedPart, partText, or message');
   }
 
+  const parsed = request.normalizedPart ? request : extractPartRequest(requestedPart);
+  const requested = normalizeFixtureTerm(parsed.normalizedPart);
+  const quantity = request.quantity ?? parsed.quantity ?? 1;
   const supplierList = suppliers || businesses.filter((business) => business.type !== 'factory');
   if (!Array.isArray(supplierList)) {
     throw new TypeError('suppliers must be an array');
@@ -36,8 +40,8 @@ function simulateReplies({ request, suppliers } = {}) {
 
     const stockItem = stock.find((item) =>
       item.supplierId === supplier.id &&
-      item.quantity > 0 &&
-      hasRequestedPart(requestedPart, item)
+      !parsed.ambiguous && quantity > 0 && item.quantity >= quantity &&
+      hasRequestedPart(requested, item)
     );
 
     if (!stockItem) {

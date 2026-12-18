@@ -51,6 +51,16 @@ describe('PartsSOS HTTP API', () => {
     const businesses = await requestJson(ctx.baseUrl, '/api/businesses');
     assert.equal(businesses.status, 200);
     assert.ok(Array.isArray(businesses.body) && businesses.body.length >= 4);
+    const catalog = await requestJson(ctx.baseUrl, '/api/catalog');
+    assert.equal(catalog.status, 200);
+    assert.equal(catalog.body.parts.length, 8);
+    for (const part of catalog.body.parts) {
+      assert.ok(part.supplier.distanceKm > 0);
+      const result = await requestJson(ctx.baseUrl, '/api/requests', {
+        method: 'POST', body: JSON.stringify({ message: part.partName, simulateReplies: true, radiusKm: 60 }),
+      });
+      assert.equal(result.body.responses.find(r => r.hasPart)?.supplierId, part.supplier.id);
+    }
 
     const unknownApi = await requestJson(ctx.baseUrl, '/api/nonexistent');
     assert.equal(unknownApi.status, 404);
@@ -74,12 +84,12 @@ describe('PartsSOS HTTP API', () => {
     assert.equal(res.status, 201);
     assert.equal(res.body.id, 'req-1');
     assert.equal(res.body.urgency, 'urgent');
-    assert.equal(res.body.normalizedPart, 'an 6205 bearing');
+    assert.equal(res.body.normalizedPart, '6205');
     assert.equal(res.body.status, 'searching');
     assert.equal(res.body.radiusKm, 15);
     assert.deepEqual(
       res.body.suppliers.map((s) => s.id),
-      ['supplier-2', 'supplier-1']
+      ['supplier-2', 'supplier-4', 'supplier-1', 'supplier-5', 'supplier-7', 'supplier-8']
     );
   });
 
@@ -228,17 +238,12 @@ describe('PartsSOS HTTP API', () => {
     });
     const reqId = created.body.id;
 
-    // Both initial suppliers say No
-    await requestJson(ctx.baseUrl, `/api/requests/${reqId}/responses`, {
-      method: 'POST',
-      body: JSON.stringify({ supplierId: 'supplier-1', hasPart: false, price: null, etaMinutes: null }),
-    });
-    const afterAllNo = await requestJson(ctx.baseUrl, `/api/requests/${reqId}/responses`, {
-      method: 'POST',
-      body: JSON.stringify({ supplierId: 'supplier-2', hasPart: false, price: null, etaMinutes: null }),
-    });
-    assert.equal(afterAllNo.body.status, 'searching');
-    assert.equal(afterAllNo.body.suppliers.length, 2);
+    for (const supplier of created.body.suppliers) {
+      const reply = await requestJson(ctx.baseUrl, `/api/requests/${reqId}/responses`, {
+        method: 'POST', body: JSON.stringify({ supplierId: supplier.id, hasPart: false }),
+      });
+      assert.equal(reply.body.status, 'searching');
+    }
 
     // Advance simulated clock by 10 minutes
     ctx.clock.advanceBy(10 * 60 * 1000);
@@ -249,9 +254,9 @@ describe('PartsSOS HTTP API', () => {
     assert.equal(expanded.radiusKm, 30);
     assert.deepEqual(
       expanded.suppliers.map((s) => s.id),
-      ['supplier-2', 'supplier-1', 'supplier-3']
+      [...created.body.suppliers.map(s => s.id), 'supplier-3', 'supplier-6']
     );
-    assert.equal(expanded.responses.length, 2);
+    assert.equal(expanded.responses.length, created.body.suppliers.length);
 
     // Newly discovered supplier-3 can now reply Yes and be confirmed
     const s3Yes = await requestJson(ctx.baseUrl, `/api/requests/${reqId}/responses`, {
@@ -268,5 +273,38 @@ describe('PartsSOS HTTP API', () => {
     assert.equal(confirmed.status, 200);
     assert.equal(confirmed.body.status, 'confirmed');
     assert.equal(confirmed.body.confirmedSupplierId, 'supplier-3');
+  });
+
+  it('previews without sending, then quotes only stocked parts and confirms the supplier', async () => {
+    const post = (path, body) => requestJson(ctx.baseUrl, '/api/requests' + path, {
+      method: 'POST', body: JSON.stringify(body),
+    });
+    const message = 'Need SPA-1120 belt in 30 minutes';
+    const preview = await post('/preview', { message });
+    assert.equal(preview.body.urgency, 'urgent');
+    assert.equal(ctx.app.requestService.listRequests().length, 0);
+    const { body } = await post('', { message, simulateReplies: true });
+    assert.equal(body.status, 'matched');
+    assert.equal(body.responses.length, body.suppliers.length);
+    const positives = body.responses.filter(r => r.hasPart);
+    assert.deepEqual(positives.map(r => [r.supplierId, r.price, r.etaMinutes]), [['supplier-4', 755, 32]]);
+    const confirmed = await post('/' + body.id + '/confirm', { supplierId: 'supplier-4' });
+    assert.equal(confirmed.body.status, 'confirmed');
+  });
+
+  it('checks newly reachable stock once and keeps earlier replies', async () => {
+    const { body } = await requestJson(ctx.baseUrl, '/api/requests', {
+      method: 'POST', body: JSON.stringify({ message: 'B-68 V-belt', simulateReplies: true }),
+    });
+    assert.equal(body.status, 'searching');
+    assert.equal(body.responses.length, 6);
+    ctx.clock.advanceBy(600000);
+    for (let i = 0; i < 2; i++) {
+      const [expanded] = (await requestJson(ctx.baseUrl, '/api/requests')).body;
+      assert.equal(expanded.status, 'matched');
+      assert.equal(expanded.responses.length, 8);
+      assert.deepEqual(expanded.responses.slice(0, 6), body.responses);
+      assert.equal(expanded.responses.find(r => r.hasPart).supplierId, 'supplier-3');
+    }
   });
 });

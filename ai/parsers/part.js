@@ -16,8 +16,9 @@ function identifyPart(text) {
   const codes = description.replace(size ?? '', ' ').replace(voltage ?? '', ' ')
     .match(/\b[1267]\d{3,4}(?:[a-z]\w*|2RS1?|2Z)?(?:[-/][a-z0-9]+|\s+(?:2RS1?|ZZ|2Z|C[2345]|RS|Z)\b)*(?![\w/-])/gi) ?? [];
   const ambiguous = multiple || new Set(codes).size > 1 || /\b(?:or|ya)\b/i.test(description);
+  const belt = description.match(/\b(?:SPA[- ]\d{4}|B[- ]\d{2})\b/i)?.[0];
   const bearing = !partName || partName === 'bearing' ? codes[0] : undefined;
-  const partNumber = ambiguous ? null : (model ?? bearing)?.toUpperCase() ?? null;
+  const partNumber = ambiguous ? null : (model ?? belt ?? bearing)?.toUpperCase() ?? null;
   return { partName, brand, partNumber, size, voltage, ambiguous };
 }
 

@@ -12,8 +12,11 @@ Keep these contracts stable so each owner can work in their folder without block
 
 ## HTTP API
 
+- `GET /api/catalog` returns `{ origin, parts }` with sample stock, supplier details and distances from the demo factory.
+
 - `GET /api/requests` returns an array of request objects.
-- `POST /api/requests` accepts `{ message, businessId?, radiusKm? }`.
+- `POST /api/requests/preview` parses `{ message }` without saving it.
+- `POST /api/requests` accepts `{ message, businessId?, radiusKm?, simulateReplies? }`. The dashboard sets `simulateReplies` to true for automatic inventory replies on creation and radius expansion. Omit it for manual responses.
 - `POST /api/requests/:id/responses` accepts `{ supplierId, hasPart, price?, etaMinutes? }`.
 - `POST /api/requests/:id/confirm` accepts `{ supplierId }` for a positive response.
 

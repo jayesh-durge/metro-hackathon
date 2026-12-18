@@ -1,5 +1,7 @@
 const { json, readBody } = require('../utils/http');
 const { ValidationError } = require('../utils/errors');
+const { extractPartRequest } = require('../../ai/intake');
+const { validateCreateRequest } = require('../utils/validation');
 
 function safeDecodeId(rawId) {
   try {
@@ -12,6 +14,12 @@ function safeDecodeId(rawId) {
 async function handleRequestRoutes(req, res, url, requestService, maxBodyBytes) {
   if (req.method === 'GET' && url.pathname === '/api/requests') {
     json(res, 200, requestService.listRequests());
+    return true;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/requests/preview') {
+    const { message } = validateCreateRequest(await readBody(req, maxBodyBytes));
+    json(res, 200, extractPartRequest(message));
     return true;
   }
 

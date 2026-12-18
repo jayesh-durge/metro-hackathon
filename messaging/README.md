@@ -27,7 +27,7 @@ The synchronous return value is an array shaped for the existing response route:
 ]
 ```
 
-Send each object unchanged as the body to `POST /api/requests/:id/responses`. The simulator is not connected to the HTTP server or browser automatically; the caller owns that orchestration, so the shared API contract remains unchanged. Replaying a request against the same fixtures returns the same replies. A Yes is produced only when the supplier has a matching, positive-quantity stock row. A No is produced otherwise. Prices and ETAs use the stock row and supplier's fixed response profile.
+The dashboard sends `simulateReplies: true` when creating requests. The server records the replies for nearby suppliers and checks new suppliers when the radius expands. Manual API clients can omit this flag and submit replies via `POST /api/requests/:id/responses`. Replaying a request against the same fixtures returns the same replies. A Yes is produced only when the supplier has a matching, positive-quantity stock row. A No is produced otherwise. Prices and ETAs use the stock row and supplier's fixed response profile.
 
 ## Future adapter seam
 

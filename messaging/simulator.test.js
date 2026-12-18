@@ -2,8 +2,32 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { businesses } = require('../db/seed');
 const { simulateReplies } = require('./simulator');
+const { extractPartRequest } = require('../ai/intake');
+
+test('each listed part matches its owner by name and inventory key', () => {
+  for (const item of require('../db/stock.json')) {
+    for (const message of [item.partName, item.normalizedPart]) {
+      const replies = simulateReplies({ request: extractPartRequest(message) });
+      assert.deepEqual(replies.filter(r => r.hasPart).map(r => r.supplierId), [item.supplierId], message);
+    }
+  }
+});
+
+test('does not substitute another suffix, invent stock or exceed quantity', () => {
+  for (const message of ['6205 bearing', '6205-ZZ bearing', '6205-2RS-C3', '7 SKF 6205-2RS bearings', '1120']) {
+    const replies = simulateReplies({ request: extractPartRequest(message) });
+    assert.ok(replies.every(r => !r.hasPart && r.price === null && r.etaMinutes === null), message);
+  }
+});
 
 const suppliers = businesses.filter((business) => business.type !== 'factory');
+
+test('handles common belt request wording', () => {
+  for (const message of ['Urgent: need a SPA-1120 belt', 'Need 2 SPA-1120 belts', 'Need 2 SPA-1120 V-belts', 'SPA-1120']) {
+    const replies = simulateReplies({ request: extractPartRequest(message) });
+    assert.equal(replies.find(r => r.hasPart)?.supplierId, 'supplier-4', message);
+  }
+});
 
 test('replays the same positive and negative replies for an inventory-backed bearing request', () => {
   const input = {

@@ -1,4 +1,5 @@
 const { extractPartRequest } = require('../../ai/intake');
+const { simulateReplies } = require('../../messaging/simulator');
 const { rankSuppliers, isValidLocation } = require('../../matching/rank');
 const { applyRadiusExpansion, createClock } = require('../../matching/policy');
 const { ValidationError, NotFoundError, ConflictError } = require('../utils/errors');
@@ -30,17 +31,28 @@ function createRequestService({ businessService, policy, clock = createClock(), 
   const requests = [];
   let nextId = 1;
 
+  function collectReplies(item) {
+    if (!item.simulateReplies) return;
+    const suppliers = item.suppliers.filter(s => !item.responses.some(r => r.supplierId === s.id));
+    for (const reply of simulateReplies({ request: item, suppliers })) {
+      item.responses.push({ ...reply, repliedAt: clock.nowIso() });
+      if (reply.hasPart) item.status = REQUEST_STATUS.MATCHED;
+    }
+  }
+
   function expandIfEligible(item) {
     const business = businessService.getBusinessById(item.businessId);
     if (!business || !isValidLocation(business.location)) {
       return false;
     }
-    return applyRadiusExpansion(item, {
+    const expanded = applyRadiusExpansion(item, {
       suppliers: businessService.listSuppliers(),
       origin: business.location,
       policy,
       nowMs: clock.nowMs(),
     });
+    if (expanded) collectReplies(item);
+    return expanded;
   }
 
   function findRequestOrThrow(requestId) {
@@ -92,9 +104,11 @@ function createRequestService({ businessService, policy, clock = createClock(), 
         radiusKm,
         suppliers,
         responses: [],
+        simulateReplies: payload.simulateReplies === true,
         expansionCount: 0,
       };
 
+      collectReplies(item);
       requests.unshift(item);
       return serializeRequest(item);
     },

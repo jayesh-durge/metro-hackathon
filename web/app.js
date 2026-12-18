@@ -1,226 +1,97 @@
-const $ = (selector) => document.querySelector(selector);
-const form = $('#request-form');
-const messageField = $('#part-message');
-const review = $('#request-review');
-const actionButtons = new Set();
-
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
+const $ = selector => document.querySelector(selector);
+const categories = ['bearing','belt','sensor','valve'];
+const icons = {
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  box: 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l4 2',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  request: 'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4',
+  quote: 'M4 4h16v13H9l-5 4zM8 9h8m-8 4h5',
+  supplier: 'M3 21V10l6 3V9l6 4 1-10h4l1 18zM7 17h1m3 0h1m3 0h1',
+  check: 'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M8 12l3 3 5-6',
+  plus: 'M5 12h14M12 5v14',
+  user: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+  tool: 'M21 7a6 6 0 0 1-8 6l-8 8-3-3 8-8a6 6 0 0 1 7-8l-4 4 4 4z'
+};
+function icon(name) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + icons[name] + '"/></svg>';
 }
 
-async function api(path, options = {}) {
-  let response;
-  try {
-    response = await fetch('/api' + path, {
-      ...options,
-      headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
-    });
-  } catch {
-    throw new Error('Cannot reach the PartsSOS demo server. Check that it is running and try again.');
-  }
-  let data;
-  try { data = await response.json(); }
-  catch { throw new Error('The server returned an unreadable response. Please try again.'); }
-  if (!response.ok) throw new Error(data.error || 'The request could not be completed. Please try again.');
+function escapeHtml(value) {
+  const span = document.createElement('span');
+  span.textContent = value ?? '';
+  return span.innerHTML.replaceAll('"', '&quot;');
+}
+
+async function api(path, body) {
+  const response = await fetch('/api/' + path, body === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Request failed. Please try again.');
   return data;
 }
 
-function setActivity(message = '', kind = 'success') {
-  const region = $('#activity-message');
-  region.textContent = message;
-  region.className = 'activity-message ' + kind;
-  region.hidden = !message;
-}
-
-function setNetwork(connected, text) {
-  const node = $('#network-status');
-  node.innerHTML = connected
-    ? '<i aria-hidden="true"></i> ' + escapeHtml(text || 'Ready')
-    : '<i class="offline" aria-hidden="true"></i> ' + escapeHtml(text || 'Unavailable');
-  node.classList.toggle('offline-text', !connected);
-}
-
-async function refresh() {
-  const [requests, businesses] = await Promise.all([api('/requests'), api('/businesses')]);
-  const suppliers = businesses.filter((business) => business.type !== 'factory');
-  const affirmativeReplies = requests.reduce((sum, item) => sum + item.responses.filter((response) => response.hasPart).length, 0);
-  $('#metric-open').textContent = requests.filter((item) => item.status !== 'confirmed').length;
-  $('#metric-matches').textContent = affirmativeReplies;
-  $('#metric-suppliers').textContent = suppliers.length;
-  $('#coverage-count').textContent = suppliers.length + ' listed';
-  $('#supplier-list').innerHTML = suppliers.length
-    ? suppliers.map((supplier) => '<span class="supplier-chip">' + escapeHtml(supplier.name) + (supplier.verified ? ' <b aria-label="Verified">✓</b>' : ' <span class="unverified-label">sample</span>') + '</span>').join('')
-    : '<span class="muted">No suppliers are available in this demo.</span>';
-  renderRequests(requests);
-  setNetwork(true, 'Ready');
-}
-
-function renderRequests(requests) {
-  const root = $('#requests-list');
-  root.setAttribute('aria-busy', 'false');
-  if (!requests.length) {
-    root.innerHTML = '<div class="empty-state"><span aria-hidden="true">⌁</span><strong>Nothing in motion yet</strong><p>Start with a part description. Nearby sample suppliers will appear here.</p></div>';
-    return;
-  }
-  root.innerHTML = requests.map((item) => {
-    const suppliers = Array.isArray(item.suppliers) ? item.suppliers : [];
-    const responses = Array.isArray(item.responses) ? item.responses : [];
-    const rows = suppliers.map((supplier) => {
-      const response = responses.find((entry) => entry.supplierId === supplier.id);
-      let replyControl;
-      if (response) {
-        const quote = response.hasPart
-          ? '<span class="reply-value">YES · ' + (response.price == null ? 'price pending' : '₹' + escapeHtml(response.price)) + (response.etaMinutes == null ? '' : ' · ' + escapeHtml(response.etaMinutes) + ' min') + '</span>'
-          : '<span class="reply-value no-stock">NO STOCK</span>';
-        const confirm = response.hasPart && item.status !== 'confirmed'
-          ? '<button class="confirm-button" data-action="confirm" data-id="' + escapeHtml(item.id) + '" data-supplier="' + escapeHtml(supplier.id) + '">Choose this supplier</button>'
-          : '';
-        const selected = item.status === 'confirmed' && item.confirmedSupplierId === supplier.id
-          ? '<span class="selected-match">Confirmed supplier</span>' : '';
-        replyControl = '<span class="reply-result">' + quote + confirm + selected + '</span>';
-      } else if (item.status === 'confirmed') {
-        replyControl = '<span class="muted">No reply</span>';
-      } else {
-        replyControl = '<span class="response-actions"><button class="yes" data-action="reply" data-id="' + escapeHtml(item.id) + '" data-supplier="' + escapeHtml(supplier.id) + '" data-has="true" aria-label="Simulate a yes reply from ' + escapeHtml(supplier.name) + '">Yes</button><button data-action="reply" data-id="' + escapeHtml(item.id) + '" data-supplier="' + escapeHtml(supplier.id) + '" data-has="false" aria-label="Simulate a no reply from ' + escapeHtml(supplier.name) + '">No</button></span>';
-      }
-      return '<div class="supplier-row"><span class="supplier-identity">' + escapeHtml(supplier.name) + '<small>' + formatDistance(supplier.distanceKm) + ' away · ' + (supplier.verified ? 'verified' : 'unverified sample') + '</small></span>' + replyControl + '</div>';
-    }).join('');
-    const statusLabel = item.status === 'matched' ? 'Match found' : item.status;
-    const opened = responses.length ? ' open' : '';
-    const replyLabel = responses.length + ' of ' + suppliers.length + ' replied';
-    const confirmedSupplier = item.status === 'confirmed'
-      ? suppliers.find((supplier) => supplier.id === item.confirmedSupplierId) : null;
-    const confirmation = confirmedSupplier
-      ? '<div class="confirmed-banner"><span class="confirmed-check" aria-hidden="true">✓</span><div><strong>Supplier selected</strong><span>' + escapeHtml(confirmedSupplier.name) + ' · ' + formatDistance(confirmedSupplier.distanceKm) + ' away</span></div></div>' : '';
-    return '<article class="request-card"><div class="card-top"><div class="request-main"><div class="part-title">' + escapeHtml(formatPartTitle(item.partText || item.message)) + '</div><div class="request-meta">' + escapeHtml(item.id) + ' · ' + escapeHtml(item.urgency || 'normal') + ' priority · ' + escapeHtml(formatTime(item.createdAt)) + '</div></div><span class="status ' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel) + '</span></div>' + confirmation + '<details class="supplier-replies"' + opened + '><summary>Nearby suppliers <span>' + escapeHtml(replyLabel) + '</span></summary><p class="simulation-note">Demo controls simulate supplier replies. No messages are sent.</p>' + (rows || '<p class="muted">No suppliers are in range for this request.</p>') + '</details></article>';
-  }).join('');
-}
-
-function formatPartTitle(value) {
-  return String(value || 'Part request')
-    .replace(/(?:,\s*){2,}/g, ', ')
-    .replace(/[,;]\s*(?:need|needed|require|required|asap|urgent|within)\b.*$/i, '')
-    .replace(/[\s,;]+$/, '') || 'Part details need clarification';
-}
-
-function formatDistance(value) {
-  const distance = Number(value);
-  return Number.isFinite(distance) ? distance + ' km' : 'Distance unavailable';
-}
-
-function formatTime(value) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? 'just now' : date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-function startReview() {
-  const message = messageField.value.trim();
-  $('#form-error').textContent = '';
-  if (!message) {
-    $('#form-error').textContent = 'Add a part name or description before continuing.';
-    messageField.focus();
-    return false;
-  }
-  const preview = previewIntake(message);
-  $('#preview-part').textContent = formatPartTitle(preview.partText);
-  $('#preview-urgency').textContent = preview.urgency === 'urgent' ? 'Urgent · detected from your message' : 'Standard · no urgent wording detected';
-  $('#preview-urgency').className = preview.urgency === 'urgent' ? 'urgent-text' : '';
-  $('#review-message').textContent = message;
-  review.hidden = false;
-  messageField.disabled = true;
-  $('#review-button').disabled = true;
-  $('#send-request').focus();
-  return true;
-}
-
-// Mirrors the deterministic offline adapter in ai/intake.js for pre-send readback.
-function previewIntake(message) {
-  const urgency = /urgent|line down|stopped|shutdown|asap|2 hours/i.test(message) ? 'urgent' : 'normal';
-  const partText = message.replace(/(?:line|machine)\s*\d+\s*(?:is\s*)?(?:down|stopped)?/ig, '').trim();
-  return { partText: partText || message, urgency };
-}
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  startReview();
-});
-
-$('#edit-request').addEventListener('click', () => {
-  review.hidden = true;
-  messageField.disabled = false;
-  $('#review-button').disabled = false;
-  messageField.focus();
-});
-
-$('#send-request').addEventListener('click', async (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
-  $('#form-error').textContent = '';
-  try {
-    await api('/requests', { method: 'POST', body: JSON.stringify({ message: messageField.value.trim() }) });
-    form.reset();
-    messageField.disabled = false;
-    $('#review-button').disabled = false;
-    review.hidden = true;
-    setActivity('Request sent to nearby demo suppliers. Record their sample replies below.', 'success');
-    await refresh();
-    $('#activity-heading').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (error) {
-    $('#form-error').textContent = error.message;
-    review.hidden = false;
-    setNetwork(false, 'Unavailable');
-  } finally {
-    button.disabled = false;
-  }
-});
-
-$('#requests-list').addEventListener('click', async (event) => {
-  const button = event.target.closest('button[data-action]');
-  if (!button || actionButtons.has(button)) return;
-  actionButtons.add(button);
-  button.disabled = true;
-  setActivity('Saving supplier update…', 'loading');
-  try {
-    if (button.dataset.action === 'reply') {
-      const hasPart = button.dataset.has === 'true';
-      await api('/requests/' + encodeURIComponent(button.dataset.id) + '/responses', {
-        method: 'POST',
-        body: JSON.stringify({ supplierId: button.dataset.supplier, hasPart, price: hasPart ? 450 : null, etaMinutes: hasPart ? 30 : null })
-      });
-      setActivity(hasPart ? 'Sample Yes reply recorded: ₹450 · 30 min ETA.' : 'Sample No reply recorded.', 'success');
-    } else if (button.dataset.action === 'confirm') {
-      await api('/requests/' + encodeURIComponent(button.dataset.id) + '/confirm', {
-        method: 'POST', body: JSON.stringify({ supplierId: button.dataset.supplier })
-      });
-      setActivity('Supplier confirmed. The request now has a selected match.', 'success');
+function header() {
+  const workspace = {
+    '/dashboard.html': ['Dashboard','grid'], '/new.html': ['New request','plus'],
+    '/requests.html': ['Requests','request'], '/catalog.html': ['Catalogue','box'],
+    '/suppliers.html': ['Suppliers','supplier']
+  };
+  const current = location.pathname;
+  const inside = !!workspace[current];
+  document.body.classList.toggle('workspace', inside);
+  document.body.classList.toggle('landing', ['/', '/index.html'].includes(current));
+  const pages = inside ? workspace : {
+    '/catalog.html':['Catalogue'], '/suppliers.html':['Suppliers'], '/#how':['How it works'], '/dashboard.html':['Dashboard']
+  };
+  const links = Object.entries(pages).map(([href,[label,symbol]]) =>
+    '<a href="' + href + '" ' + (current === href ? 'aria-current="page"' : '') + '>' +
+    (symbol ? icon(symbol) : '') + label + '</a>').join('');
+  const account = sessionStorage.getItem('parts-demo')
+    ? '<span class="inline">' + icon('user') + ' Demo user</span><button id="logout">Sign out</button>'
+    : '<a href="/signin.html">Sign in</a><a class="btn" href="/login.html">Demo login ' + icon('arrow') + '</a>';
+  $('header').innerHTML = `<div class="wrap top">
+    <a class="brand" href="/" aria-label="PartsSOS home"><svg aria-hidden="true" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" stroke-width="3"/><circle cx="20" cy="20" r="12" stroke-width="6" stroke-dasharray="4 5.425" stroke-linecap="butt"/>
+      <circle cx="20" cy="20" r="7" stroke-width="3"/></svg>Parts<span>SOS</span></a>
+    <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">${icon("menu")}</button>
+    <nav id="navigation" aria-label="Main">${links}</nav><div class="account">${account}</div></div>`;
+  $('#menu').onclick = () => {
+    const expanded = $('header').classList.toggle('expanded');
+    $('#menu').setAttribute('aria-expanded', String(expanded));
+  };
+  $('nav').onclick = () => { if ($('header').classList.contains('expanded')) $('#menu').click(); };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('header').classList.contains('expanded')) {
+      $('#menu').click();
+      $('#menu').focus();
     }
-    await refresh();
-  } catch (error) {
-    setActivity(error.message, 'error');
-    button.disabled = false;
-  } finally {
-    actionButtons.delete(button);
-  }
-});
+  });
+  if (!inside) $('footer .row').insertAdjacentHTML('beforeend',
+    '<div class="inline"><a href="/catalog.html">Parts</a><a href="/suppliers.html">Suppliers</a><a href="/dashboard.html">Dashboard</a></div>');
+  $('#logout')?.addEventListener('click', () => {
+    sessionStorage.removeItem('parts-demo');
+    location.assign('/');
+  });
+}
+header();
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
 
-async function initialize() {
-  setNetwork(false, 'Connecting');
-  $('#requests-list').setAttribute('aria-busy', 'true');
-  try {
-    await refresh();
-  } catch (error) {
-    setNetwork(false, 'Unavailable');
-    $('#coverage-count').textContent = 'Unavailable';
-    $('#supplier-list').innerHTML = '<span class="muted">Could not load demo suppliers.</span>';
-    $('#requests-list').setAttribute('aria-busy', 'false');
-    $('#requests-list').innerHTML = '<div class="empty-state error-state"><strong>Could not connect to PartsSOS</strong><p>' + escapeHtml(error.message) + '</p><button type="button" class="secondary-button" id="retry-load">Try again</button></div>';
-  }
+function statusLabel(status) {
+  const labels = { searching: 'Searching', matched: 'Match found', confirmed: 'Confirmed' };
+  return '<span class="badge ' + status + '">' + labels[status] + '</span>';
 }
 
-$('#requests-list').addEventListener('click', (event) => {
-  if (event.target.closest('#retry-load')) initialize();
-});
+function requestTitle(item) {
+  return escapeHtml((item.quantity ? item.quantity + ' × ' : '') + (item.partText || item.message));
+}
 
-initialize();
+function loadError(container, error) {
+  container.innerHTML = '<div class="empty" role="alert">' + escapeHtml(error.message) +
+    ' <button type="button">Try again</button></div>';
+  container.querySelector('button').onclick = () => location.reload();
+}

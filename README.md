@@ -14,14 +14,22 @@ Open http://localhost:3000. The demo stores data in memory, so restarting the se
 
 ## 2-minute demo walkthrough
 
-1. Start the app and enter `SKF 6205 bearing, line 2 stopped, need within 2 hours` in the request box.
-2. Select **Review request**. Check the exact text that will be shared with suppliers, then choose **Send to suppliers**.
-3. In the new request, use **Yes** for one nearby supplier and **No** for another. These controls record simulated replies; they do not send messages. A Yes reply uses the sample quote of ₹450 and 30 minutes.
-4. Choose **Choose this supplier** on the Yes reply you want. The selected supplier, distance, and confirmed status appear on the request card.
+1. Select **Request a part** on the home page and enter `SKF 6205-2RS bearing, line 2 stopped, need within 2 hours`.
+2. Select **Review request**, then **Send to suppliers**. The server checks nearby fictional stock and records simulated replies.
+3. Choose Nagpur Bearing House at ₹460 per unit with a 23-minute ETA.
+4. Try `SPA-1120 belt` for a different quote or `6205-ZZ bearing` for no stock.
 
-For a recovery path, record **No** for every supplier and explain that the request remains open until a supplier responds. The pilot concept would widen the search radius after a timeout; this starter does not yet run a real timer or contact suppliers.
+Unmatched searches expand on the next request list refresh after ten minutes by default. Reload the dashboard to see new replies.
+
+## Workspace
+
+Open [Dashboard](http://localhost:3000/dashboard.html) for request status and recent activity. Browse the catalogue or supplier map to start a prefilled request. The form selects a radius that includes the listed supplier. Active request lists check for updates every 30 seconds.
 
 ## What's included
+
+Use **Requests** to search, filter, and expand supplier quotes. **Suppliers** lists the fictional network by business type.
+**Demo login** opens the shared workspace in one click. **Sign in** accepts the sample email `demo@partssos.example` and PIN `6205`.
+Both flows set a per-tab demo flag only. They provide no access control or private data separation.
 
 - Responsive dashboard with request form, request list, supplier response controls, and summary metrics.
 - JSON API under `/api` backed by sample Nagpur-area businesses.
@@ -42,7 +50,7 @@ For a recovery path, record **No** for every supplier and explain that the reque
 
 - `GET /api/health`
 - `GET /api/requests`
-- `POST /api/requests` with `{ "message": "...", "businessId": "factory-1" }`
+- `POST /api/requests` with `{ "message": "...", "businessId": "factory-1", "simulateReplies": true }`
 - `POST /api/requests/:id/responses` with `{ "supplierId": "...", "hasPart": true, "price": 450, "etaMinutes": 30 }`
 - `POST /api/requests/:id/confirm` with `{ "supplierId": "..." }`
 
@@ -50,4 +58,4 @@ See [docs/contracts.md](docs/contracts.md) before changing interfaces shared acr
 
 ## Current demo limitations
 
-Data is in-memory and sample-only. Supplier replies and the ₹450/30-minute quote are simulated. The pre-send readback mirrors the deterministic offline parser for convenience; the original text is sent and the server returns its parsed result. Keep the browser preview aligned if the parser changes. The starter does not send WhatsApp messages, book delivery, widen the radius on a timer, or use a live AI service. Do not use it to make real purchasing or safety decisions.
+Data is in-memory and sample-only. The dashboard uses offline parsing and simulated per-unit quotes. No real stock is reserved, messages sent or delivery booked. Run `node --test` to verify the project.
