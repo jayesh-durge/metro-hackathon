@@ -1,0 +1,90 @@
+[
+  {
+    "id": "stock-bearing-6205-2rs",
+    "supplierId": "supplier-1",
+    "partName": "Deep-groove bearing 6205-2RS",
+    "normalizedPart": "6205 2rs bearing",
+    "matchTerms": ["6205 2rs", "6205 2rs bearing", "deep groove bearing 6205 2rs"],
+    "quantity": 6,
+    "unit": "piece",
+    "priceInr": 460,
+    "etaRangeMinutes": [20, 35]
+  },
+  {
+    "id": "stock-bearing-6304-zz",
+    "supplierId": "supplier-2",
+    "partName": "Deep-groove bearing 6304-ZZ",
+    "normalizedPart": "6304 zz bearing",
+    "matchTerms": ["6304 zz", "6304 zz bearing", "deep groove bearing 6304 zz"],
+    "quantity": 4,
+    "unit": "piece",
+    "priceInr": 385,
+    "etaRangeMinutes": [25, 45]
+  },
+  {
+    "id": "stock-belt-spa-1120",
+    "supplierId": "supplier-4",
+    "partName": "Narrow V-belt SPA-1120",
+    "normalizedPart": "spa 1120 v belt",
+    "matchTerms": ["spa 1120", "spa 1120 v belt", "narrow v belt spa 1120"],
+    "quantity": 3,
+    "unit": "piece",
+    "priceInr": 740,
+    "etaRangeMinutes": [30, 55]
+  },
+  {
+    "id": "stock-belt-b-68",
+    "supplierId": "supplier-3",
+    "partName": "Classical V-belt B-68",
+    "normalizedPart": "b 68 v belt",
+    "matchTerms": ["b 68", "b 68 v belt", "classical v belt b 68"],
+    "quantity": 2,
+    "unit": "piece",
+    "priceInr": 520,
+    "etaRangeMinutes": [45, 70]
+  },
+  {
+    "id": "stock-sensor-m12-pnp",
+    "supplierId": "supplier-5",
+    "partName": "M12 inductive proximity sensor, PNP",
+    "normalizedPart": "m12 inductive proximity sensor pnp",
+    "matchTerms": ["m12 inductive proximity sensor pnp", "m12 pnp sensor", "inductive proximity sensor pnp"],
+    "quantity": 5,
+    "unit": "piece",
+    "priceInr": 1250,
+    "etaRangeMinutes": [35, 60]
+  },
+  {
+    "id": "stock-sensor-pr18-8dn",
+    "supplierId": "supplier-7",
+    "partName": "PR18-8DN proximity sensor",
+    "normalizedPart": "pr18 8dn proximity sensor",
+    "matchTerms": ["pr18 8dn", "pr18 8dn proximity sensor"],
+    "quantity": 2,
+    "unit": "piece",
+    "priceInr": 1680,
+    "etaRangeMinutes": [60, 90]
+  },
+  {
+    "id": "stock-valve-solenoid-24v",
+    "supplierId": "supplier-6",
+    "partName": "1/2-inch 24V solenoid valve",
+    "normalizedPart": "1 2 inch 24v solenoid valve",
+    "matchTerms": ["1 2 inch 24v solenoid valve", "24v solenoid valve", "solenoid valve 24v"],
+    "quantity": 3,
+    "unit": "piece",
+    "priceInr": 2150,
+    "etaRangeMinutes": [40, 65]
+  },
+  {
+    "id": "stock-valve-dn25",
+    "supplierId": "supplier-8",
+    "partName": "DN25 stainless-steel ball valve",
+    "normalizedPart": "dn25 stainless steel ball valve",
+    "matchTerms": ["dn25 stainless steel ball valve", "dn25 ball valve"],
+    "quantity": 4,
+    "unit": "piece",
+    "priceInr": 980,
+    "etaRangeMinutes": [30, 50]
+  }
+]
