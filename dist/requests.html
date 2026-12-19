@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Requests · PartsSOS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/deploy-config.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/requests.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header></header>
+  <main id="main">
+    <div class="wrap content">
+      <div class="row"><h1>Requests</h1><a href="/new.html" class="btn"><i data-icon="plus"></i>New request</a></div>
+      <p class="intro">Compare quotes and confirm a supplier. Prices are per unit.</p>
+      <div class="filters">
+        <input type="search" aria-label="Search requests" placeholder="Search by part or request ID">
+        <select aria-label="Request status">
+          <option value="">All requests</option><option value="open">Open requests</option>
+          <option value="searching">Searching</option><option value="matched">Match found</option>
+          <option value="quotes">With quotes</option><option value="confirmed">Confirmed</option>
+        </select>
+        <button class="secondary" id="refresh">Refresh</button>
+      </div>
+      <p role="status"></p>
+      <section id="list" aria-label="Request history">Loading requests…</section>
+    </div>
+  </main>
+  <footer><div class="wrap row"><strong>PartsSOS</strong><span>Nagpur pilot · Fictional suppliers and simulated quotes</span></div></footer>
+</body>
+</html>

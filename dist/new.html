@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>New request · PartsSOS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/deploy-config.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/new.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header></header>
+  <main id="main">
+    <div class="wrap content">
+      <h1>Request a part</h1>
+      <p class="intro">Check nearby stock from Hingna Engineering Works, Nagpur.</p>
+      <ol class="progress"><li aria-current="step">Describe</li><li>Review</li><li>Quotes</li></ol>
+      <div class="split">
+        <section class="panel padded">
+          <form id="request-form">
+            <label for="message">What do you need?</label>
+            <textarea id="message" rows="5" maxlength="500" required placeholder="SKF 6205-2RS bearing, line 2 stopped, need within 2 hours"></textarea>
+            <p class="muted">Include the part number, quantity and when you need it.</p>
+            <label for="radius">Search radius</label>
+            <select id="radius"><option value="15">15 km · Local</option><option value="30">30 km · Extended</option><option value="60">60 km · Full network</option></select>
+            <p id="range" class="muted"></p>
+            <button>Review request <i data-icon="arrow"></i></button>
+          </form>
+          <section id="review" hidden>
+            <h2>Review request</h2>
+            <p id="original"></p>
+            <dl></dl>
+            <p id="clarify"></p>
+            <div class="actions"><button class="secondary" id="edit">Edit</button><button id="send">Send to suppliers <i data-icon="arrow"></i></button></div>
+          </section>
+          <p role="alert"></p>
+        </section>
+        <aside>
+          <h3>Try a sample request</h3>
+          <p class="muted">Select a part to fill in its description.</p>
+          <button>SKF 6205-2RS bearing in 30 minutes</button>
+          <button>Need 2 SPA-1120 V-belts</button>
+          <button>PR18-8DN proximity sensor</button>
+          <a class="inline" href="/catalog.html">Browse the catalogue <i data-icon="arrow"></i></a>
+          <p class="muted">This demo checks fictional inventory. No messages are sent or orders placed.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap row"><strong>PartsSOS</strong><span>Nagpur pilot · Fictional suppliers and simulated quotes</span></div></footer>
+</body>
+</html>
