@@ -608,8 +608,12 @@ aside .inline { margin-top:24px }
 #sim-canvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab }
 #sim-canvas:active { cursor:grabbing }
 .sim-hotspots { position:absolute; inset:0; pointer-events:none; overflow:hidden }
-.sim-pin { position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; min-height:30px; padding:0; border-radius:50%; background:#07281eee; color:var(--lime); border:2px solid var(--lime); font:700 12px/1 "Segoe UI",Arial,sans-serif; box-shadow:0 6px 18px #020e0988; transition:transform .16s ease, background .16s ease }
-.sim-pin:hover,.sim-pin.active { background:var(--lime); color:#051e14; border-color:white; transform:translate(-50%,-50%) scale(1.18); z-index:4 }
+.sim-pin { position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; min-height:22px; padding:0; border-radius:50%; background:#061f15cc; border:2px solid var(--lime); box-shadow:0 0 0 4px #c1f77633, 0 4px 12px #00000066; transition:transform .16s ease, background .16s ease }
+.sim-pin .pin-dot { display:block; width:8px; height:8px; border-radius:50%; background:var(--lime) }
+.sim-pin .pin-label { position:absolute; left:28px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:4px 9px; border-radius:6px; background:#061f15f0; border:1px solid #2b6049; color:white; font:600 11px/1.2 "Segoe UI",Arial,sans-serif; opacity:0; pointer-events:none; transition:opacity .15s ease }
+.sim-pin:hover .pin-label,.sim-pin.active .pin-label { opacity:1 }
+.sim-pin:hover,.sim-pin.active { background:var(--lime); border-color:white; transform:translate(-50%,-50%) scale(1.22); z-index:4 }
+.sim-pin:hover .pin-dot,.sim-pin.active .pin-dot { background:#051e14 }
 
 .sim-loading { position:absolute; inset:0; z-index:10; background:#03140de6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px }
 .sim-progress { width:min(260px,70%); height:6px; border-radius:999px; background:#143829; overflow:hidden }
