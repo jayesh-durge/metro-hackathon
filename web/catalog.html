@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="/deploy-config.js"></script>
   <script defer src="/app.js"></script>
+  <script defer src="/catalog-data.js"></script>
   <script defer src="/catalog.js"></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
   <main id="main">
     <div class="wrap content">
       <div class="row"><h1>Parts catalogue</h1><a class="btn" href="/new.html"><i data-icon="plus"></i>New request</a></div>
-      <p class="intro">Browse sample inventory. Request a part to get a price and delivery estimate.</p>
+      <p class="intro">Browse sample inventory in interactive 3D. Request a part to get a price and delivery estimate.</p>
       <div class="filters"><input type="search" placeholder="Search by part or supplier" aria-label="Search parts">
         <select aria-label="Category"><option value="">All categories</option><option value="bearing">Bearings</option><option value="belt">Belts</option><option value="sensor">Sensors</option><option value="valve">Valves</option></select>
       </div>
@@ -23,6 +24,74 @@
       <section id="catalog" aria-label="Inventory"></section>
     </div>
   </main>
+
+  <div id="explorer-modal" class="explorer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="explorer-title">
+    <div class="explorer-shell">
+      <div class="explorer-bar">
+        <button type="button" id="explorer-close" class="explorer-back"><i data-icon="arrow"></i> Back to catalogue</button>
+        <div class="explorer-heading">
+          <span id="explorer-category" class="badge"></span>
+          <h2 id="explorer-title"></h2>
+        </div>
+        <a id="explorer-request" class="btn" href="/new.html">Request part <i data-icon="arrow"></i></a>
+      </div>
+
+      <div class="explorer-body">
+        <div class="explorer-stage" id="explorer-stage">
+          <canvas id="explorer-canvas" aria-label="Interactive 3D equipment model"></canvas>
+          <div id="explorer-hotspots" class="hotspot-layer"></div>
+          <div id="explorer-loading" class="explorer-loading">Loading 3D model…</div>
+          <div id="explorer-fallback" class="explorer-fallback" hidden></div>
+
+          <div class="explorer-controls">
+            <div class="ctrl-group" id="explorer-modes">
+              <button type="button" class="ctrl-btn active" data-mode="normal">Normal</button>
+              <button type="button" class="ctrl-btn" data-mode="exploded">Exploded</button>
+              <button type="button" class="ctrl-btn" data-mode="cutaway">Cutaway</button>
+            </div>
+            <div class="ctrl-group">
+              <button type="button" class="ctrl-btn demo-toggle" id="explorer-demo-btn"></button>
+              <button type="button" class="ctrl-btn" id="explorer-rotate-btn">Auto-rotate</button>
+              <button type="button" class="ctrl-btn" id="explorer-reset-btn">Reset view</button>
+              <button type="button" class="ctrl-btn" id="explorer-fs-btn">Fullscreen</button>
+            </div>
+          </div>
+          <p class="explorer-hint">Drag to rotate · Scroll/pinch to zoom · Right-drag to pan · Click numbered pins to inspect parts</p>
+        </div>
+
+        <aside class="explorer-info" aria-label="Product specifications">
+          <div class="info-meta">
+            <div><span>Part ID</span><strong class="mono" id="info-id"></strong></div>
+            <div><span>Supplier</span><a id="info-supplier" href="#"></a></div>
+            <div><span>Distance</span><strong id="info-distance"></strong></div>
+            <div><span>Stock</span><strong id="info-stock"></strong></div>
+          </div>
+
+          <section class="info-block">
+            <h3>Overview</h3>
+            <p id="info-summary"></p>
+          </section>
+
+          <section class="info-block">
+            <h3>Main components <small class="muted">(click to highlight)</small></h3>
+            <div id="info-components" class="component-chips"></div>
+            <div id="info-hotspot-detail" class="hotspot-detail" hidden></div>
+          </section>
+
+          <section class="info-block">
+            <h3>Working principle <span class="badge">Illustrative</span></h3>
+            <p id="info-principle"></p>
+          </section>
+
+          <section class="info-block">
+            <h3>Technical specifications</h3>
+            <dl id="info-specs" class="spec-list"></dl>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
   <footer><div class="wrap row"><strong>PartsSOS</strong><span>Nagpur pilot · Fictional suppliers and simulated quotes</span></div></footer>
 </body>
 </html>
