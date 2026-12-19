@@ -3,45 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Find parts nearby · PartsSOS</title>
+  <title>PartsSOS · Industrial Parts &amp; Local Suppliers in Nagpur</title>
   <link rel="stylesheet" href="/styles.css">
-<script src="/deploy-config.js"></script>
-<script defer src="/app.js"></script>
+  <script src="/deploy-config.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/home.js"></script>
 </head>
-<body>
+<body class="landing home-v2">
   <a class="skip" href="#main">Skip to content</a>
   <header></header>
   <main id="main">
-    <section class="hero">
+    <!-- 1. Cinematic Hero Section -->
+    <section class="hero-cinema" id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true" data-parallax="0.18">PARTSSOS</div>
+      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fallback-art" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="location"><i data-icon="pin"></i> Nagpur, Maharashtra <span>Industrial Pilot</span></div>
+          <h1 class="hero-title">
+            <span>Industrial Parts.</span>
+            <span>Local Suppliers.</span>
+            <em>One Connected Platform.</em>
+          </h1>
+          <p class="hero-sub">Discover industrial spare parts, connect with nearby suppliers, and simplify your procurement process across Nagpur's industrial ecosystem.</p>
+          <div class="actions">
+            <a class="btn lime" href="/catalog.html">Explore Parts <i data-icon="arrow"></i></a>
+            <a class="btn outline" href="/suppliers.html"><i data-icon="supplier"></i> Find Suppliers</a>
+          </div>
+        </div>
+
+        <nav class="hero-chapters" aria-label="Homepage chapters">
+          <a href="#story-components"><span>01</span> Components</a>
+          <a href="#categories"><span>02</span> Categories</a>
+          <a href="#suppliers-network"><span>03</span> Nagpur Network</a>
+          <a href="#how"><span>04</span> How It Works</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. Animated Industrial Storytelling -->
+    <section class="story-band" id="story-components">
       <div class="wrap">
-        <div class="location"><i data-icon="pin"></i> Nagpur, Maharashtra <span>Local pilot</span></div>
-        <h1>Find the part.<br><em>Get moving.</em></h1>
-        <p>Source industrial spares from nearby suppliers. Compare availability, prices and delivery times with one request.</p>
-        <div class="actions">
-          <a class="btn lime" href="/new.html">Request a part <i data-icon="arrow"></i></a>
-          <a class="btn outline" href="/dashboard.html"><i data-icon="grid"></i> Dashboard</a>
+        <div class="story-header reveal">
+          <span class="chapter-tag">CHAPTER 01 · INDUSTRIAL COMPONENTS</span>
+          <h2>Precision spares, ready to inspect before you source.</h2>
+        </div>
+
+        <div class="story-bento">
+          <div class="bento-main reveal">
+            <div class="bento-visual" id="story-visual">
+              <div class="bento-photo p0" id="story-photo"></div>
+              <div class="bento-badge" id="story-badge">Bearing · 6205-2RS</div>
+            </div>
+            <div class="bento-meta">
+              <h3 id="story-item-title">Deep-groove bearing 6205-2RS</h3>
+              <p id="story-item-desc">Dual rubber contact seals for dusty shop-floor drives. Available in sample inventory from Nagpur Bearing House (3.6 km).</p>
+              <a class="inline" id="story-item-link" href="/catalog.html?category=bearing">Inspect in 3D catalogue <i data-icon="arrow"></i></a>
+            </div>
+          </div>
+
+          <div class="bento-stack">
+            <button type="button" class="story-tab active reveal" data-cat="bearing" data-idx="0" data-title="Deep-groove bearing 6205-2RS" data-badge="Bearing · 6205-2RS" data-desc="Dual rubber contact seals for dusty shop-floor drives. Available in sample inventory from Nagpur Bearing House (3.6 km).">
+              <span class="tab-num">01</span>
+              <div><strong>Bearings</strong><small>6205-2RS · 6304-ZZ</small></div>
+              <i data-icon="arrow"></i>
+            </button>
+            <button type="button" class="story-tab reveal" data-cat="belt" data-idx="1" data-title="Narrow V-belt SPA-1120" data-badge="Belt · SPA-1120" data-desc="Trapezoidal wedge-profile V-belts for compact industrial drives. Listed with Hingna Belt &amp; Drive Demo (2.5 km) and Butibori Repair &amp; Parts.">
+              <span class="tab-num">02</span>
+              <div><strong>Belts</strong><small>SPA-1120 · B-68</small></div>
+              <i data-icon="arrow"></i>
+            </button>
+            <button type="button" class="story-tab reveal" data-cat="sensor" data-idx="2" data-title="M12 inductive proximity sensor, PNP" data-badge="Sensor · M12 PNP" data-desc="Non-contact threaded metal detection sensors for automated lines. Listed with Wadi Instrumentation Works and MIHAN Controls &amp; Spares.">
+              <span class="tab-num">03</span>
+              <div><strong>Sensors</strong><small>M12 PNP · PR18-8DN</small></div>
+              <i data-icon="arrow"></i>
+            </button>
+            <button type="button" class="story-tab reveal" data-cat="valve" data-idx="3" data-title="DN25 stainless-steel ball valve" data-badge="Valve · DN25" data-desc="Quarter-turn stainless-steel ball valves and 24V solenoid valves for plant flow control. Listed with Sadar Mechanical and Kamptee Valve &amp; Pump.">
+              <span class="tab-num">04</span>
+              <div><strong>Valves</strong><small>24V Solenoid · DN25 Ball</small></div>
+              <i data-icon="arrow"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>
-    <section class="wrap content categories">
-      <div class="row"><h2>Browse by category</h2><a class="inline" href="/catalog.html">All parts <i data-icon="arrow"></i></a></div>
-      <div class="products">
-        <a href="/catalog.html?category=bearing"><span>Bearings <i data-icon="arrow"></i></span><div class="photo p0"></div></a>
-        <a href="/catalog.html?category=belt"><span>Belts <i data-icon="arrow"></i></span><div class="photo p1"></div></a>
-        <a href="/catalog.html?category=sensor"><span>Sensors <i data-icon="arrow"></i></span><div class="photo p2"></div></a>
-        <a href="/catalog.html?category=valve"><span>Valves <i data-icon="arrow"></i></span><div class="photo p3"></div></a>
+
+    <!-- 3. Explore Product Categories -->
+    <section class="wrap content categories-v2" id="categories">
+      <div class="row reveal">
+        <div>
+          <span class="chapter-tag">CHAPTER 02 · CATALOGUE</span>
+          <h2>Explore product categories</h2>
+        </div>
+        <a class="inline" href="/catalog.html">Open 3D catalogue <i data-icon="arrow"></i></a>
+      </div>
+      <div class="products products-v2">
+        <a class="reveal" href="/catalog.html?category=bearing"><span>Bearings <i data-icon="arrow"></i></span><div class="photo p0"></div><small>Deep-groove 6205-2RS &amp; 6304-ZZ</small></a>
+        <a class="reveal" href="/catalog.html?category=belt"><span>Belts <i data-icon="arrow"></i></span><div class="photo p1"></div><small>Narrow SPA-1120 &amp; Classical B-68</small></a>
+        <a class="reveal" href="/catalog.html?category=sensor"><span>Sensors <i data-icon="arrow"></i></span><div class="photo p2"></div><small>M12 PNP &amp; PR18-8DN Proximity</small></a>
+        <a class="reveal" href="/catalog.html?category=valve"><span>Valves <i data-icon="arrow"></i></span><div class="photo p3"></div><small>24V Solenoid &amp; DN25 Ball</small></a>
       </div>
     </section>
-    <section class="guide" id="how">
+
+    <!-- 4. Discover Local Suppliers (Nagpur Ecosystem) -->
+    <section class="network-band" id="suppliers-network">
+      <div class="wrap network-grid">
+        <div class="network-copy reveal">
+          <span class="chapter-tag">CHAPTER 03 · NAGPUR ECOSYSTEM</span>
+          <h2>Local supplier discovery across Hingna, MIDC, Wadi &amp; MIHAN.</h2>
+          <p>Connect your maintenance request with nearby dealers and repair shops in the Nagpur pilot network without chasing phone directories.</p>
+          <div id="home-suppliers" class="supplier-pills"></div>
+          <div class="actions">
+            <a class="btn lime" href="/suppliers.html">Explore Suppliers <i data-icon="arrow"></i></a>
+          </div>
+          <small class="network-note">Conceptual Nagpur pilot network visualization. Sample businesses use simulated offline data.</small>
+        </div>
+
+        <div class="network-stage reveal" aria-hidden="true">
+          <svg class="network-svg" viewBox="0 0 420 340">
+            <g class="net-lines">
+              <line x1="210" y1="170" x2="105" y2="75"/>
+              <line x1="210" y1="170" x2="320" y2="68"/>
+              <line x1="210" y1="170" x2="352" y2="180"/>
+              <line x1="210" y1="170" x2="295" y2="278"/>
+              <line x1="210" y1="170" x2="96" y2="262"/>
+              <line x1="210" y1="170" x2="62" y2="162"/>
+            </g>
+            <circle cx="210" cy="170" r="68" class="net-ring"/>
+            <circle cx="210" cy="170" r="126" class="net-ring r2"/>
+          </svg>
+          <div class="net-node hub"><strong>Hingna Works</strong><small>Buyer Hub</small></div>
+          <div class="net-node n1">Nagpur Bearing</div>
+          <div class="net-node n2">MIDC Spares</div>
+          <div class="net-node n3">MIHAN Controls</div>
+          <div class="net-node n4">Kamptee Valve</div>
+          <div class="net-node n5">Butibori Parts</div>
+          <div class="net-node n6">Wadi Sensors</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works -->
+    <section class="guide-v2" id="how">
       <div class="wrap content">
-        <h2>How it works</h2>
-        <div class="steps">
-          <div><i data-icon="request"></i><h3>Describe the part</h3><p>Enter the model, quantity and deadline. Review what PartsSOS picked up before sending.</p></div>
-          <div><i data-icon="pin"></i><h3>Check nearby stock</h3><p>Start within 15 km of Hingna. If no supplier has stock, the search expands over time.</p></div>
-          <div><i data-icon="check"></i><h3>Choose a supplier</h3><p>Compare unit prices and arrival estimates, then confirm a preferred supplier in your workspace.</p></div>
+        <div class="row reveal">
+          <div>
+            <span class="chapter-tag">CHAPTER 04 · WORKFLOW</span>
+            <h2>Procurement made simple</h2>
+          </div>
+          <span class="vertical-label" aria-hidden="true">DISCOVER · CONNECT · REQUEST</span>
         </div>
-        <a class="btn" href="/login.html">Try the demo <i data-icon="arrow"></i></a>
-        <small>This pilot uses fictional stock and simulated quotes. No orders are placed.</small>
+
+        <div class="steps-v2">
+          <article class="step-card reveal">
+            <span class="step-num">01</span>
+            <i data-icon="box"></i>
+            <h3>Discover</h3>
+            <p>Browse the available catalogue, inspect components in 3D, and identify the exact industrial part you need.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">02</span>
+            <i data-icon="supplier"></i>
+            <h3>Connect</h3>
+            <p>Find an appropriate local supplier in Nagpur by distance, category, and sample stock availability.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">03</span>
+            <i data-icon="request"></i>
+            <h3>Request</h3>
+            <p>Submit a part request to receive pricing and delivery estimates through the existing workspace workflow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA Section -->
+    <section class="final-cta">
+      <div class="wrap final-cta-box reveal">
+        <span class="chapter-tag">READY TO SOURCE</span>
+        <h2>Your Next Industrial Part Is Closer Than You Think.</h2>
+        <p>Explore available components and connect with local suppliers through one simple platform.</p>
+        <div class="actions">
+          <a class="btn lime" href="/catalog.html">Explore Parts <i data-icon="arrow"></i></a>
+          <a class="btn outline" href="/new.html"><i data-icon="plus"></i> Submit a Request</a>
+        </div>
       </div>
     </section>
   </main>

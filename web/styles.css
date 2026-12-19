@@ -470,3 +470,125 @@ aside .inline { margin-top:24px }
   .explorer-bar { padding:10px 12px }
   .explorer-heading { order:3; flex-basis:100% }
 }
+
+
+/* Redesigned Animated Homepage (home-v2) */
+.home-v2 { background:#f7f9f6; overflow-x:hidden }
+.chapter-tag { display:inline-block; font:700 12px/1 "Segoe UI",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin-bottom:10px }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1) }
+.reveal.in-view { opacity:1; transform:translateY(0) }
+.bento-stack .reveal:nth-child(2),.products-v2 .reveal:nth-child(2),.steps-v2 .reveal:nth-child(2) { transition-delay:.08s }
+.bento-stack .reveal:nth-child(3),.products-v2 .reveal:nth-child(3),.steps-v2 .reveal:nth-child(3) { transition-delay:.16s }
+.bento-stack .reveal:nth-child(4),.products-v2 .reveal:nth-child(4) { transition-delay:.24s }
+
+.hero-cinema { position:relative; min-height:min(88vh,780px); background:radial-gradient(circle at 74% 42%,#104630 0%,#062016 48%,#02110b 100%); color:white; display:flex; align-items:stretch; overflow:hidden }
+.hero-grid-bg { position:absolute; inset:0; background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px); background-size:48px 48px; mask-image:radial-gradient(circle at 60% 45%,black 25%,transparent 80%); pointer-events:none }
+.hero-watermark { position:absolute; inset:auto -4% 10% auto; font:900 clamp(72px,15vw,210px)/0.85 Arial,sans-serif; letter-spacing:-.06em; color:#ffffff07; pointer-events:none; user-select:none; will-change:transform }
+.hero-3d-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1 }
+.hero-fallback-art { position:absolute; right:-6%; top:8%; width:min(52%,620px); height:84%; background:url('/bearing.png') center / contain no-repeat; opacity:.28; filter:contrast(1.1); pointer-events:none }
+.hero-3d-canvas + .hero-fallback-art { opacity:.12 }
+.hero-inner { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:space-between; padding-block:clamp(44px,6vw,76px) 28px; gap:40px }
+.hero-copy { max-width:650px }
+.hero-title { font:800 clamp(40px,5.2vw,74px)/1.03 Arial,sans-serif; letter-spacing:-.045em; margin:20px 0; display:flex; flex-direction:column }
+.hero-title em { font-style:normal; color:var(--lime) }
+.hero-sub { color:#d2e1da; font-size:clamp(16px,1.35vw,19px); max-width:52ch; line-height:1.6 }
+.hero-copy .actions { margin-top:28px }
+.hero-copy .btn.outline { color:white; border-color:#ffffff55; background:#06201699 }
+.hero-copy .btn.outline:hover { background:#ffffff1f; border-color:white }
+.hero-chapters { display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid #ffffff1c; padding-top:18px; height:auto }
+.hero-chapters a { color:#b9cec4; font-size:13px; font-weight:600; border:0; padding:0; min-height:0; gap:8px }
+.hero-chapters a span { color:var(--lime); font-family:monospace }
+.hero-chapters a:hover { color:white }
+
+/* Scene 1: Storytelling Bento */
+.story-band { background:#061b13; color:white; padding-block:clamp(56px,7vw,96px); border-top:1px solid #163a2c }
+.story-band .chapter-tag { color:var(--lime) }
+.story-header h2 { font-size:clamp(28px,3.2vw,44px); max-width:20ch; color:white }
+.story-bento { margin-top:32px; display:grid; grid-template-columns:1.15fr 1fr; gap:24px; align-items:stretch }
+.bento-main { background:#0b261b; border:1px solid #1f4837; border-radius:20px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:20px }
+.bento-visual { position:relative; min-height:260px; border-radius:14px; background:radial-gradient(circle at 50% 45%,#f4f8f5 0%,#dce7e0 100%); display:grid; place-items:center; overflow:hidden }
+.bento-photo { width:min(74%,240px); aspect-ratio:1; background:url('/parts.png') no-repeat; background-size:200% 200%; mix-blend-mode:multiply; transition:transform .45s cubic-bezier(.22,1,.36,1) }
+.bento-visual:hover .bento-photo { transform:scale(1.06) rotate(-3deg) }
+.bento-photo.p0 { background-position:left top }
+.bento-photo.p1 { background-position:right top }
+.bento-photo.p2 { background-position:left bottom }
+.bento-photo.p3 { background-position:right bottom }
+.bento-badge { position:absolute; top:14px; left:14px; padding:6px 12px; border-radius:999px; background:#061b13; color:var(--lime); font-size:12px; font-weight:700 }
+.bento-meta h3 { font-size:22px; color:white; margin-bottom:8px }
+.bento-meta p { color:#c3d6cd; font-size:15px; line-height:1.55; margin-bottom:14px }
+.bento-meta a { color:var(--lime); font-weight:600 }
+.bento-stack { display:grid; gap:12px }
+.story-tab { width:100%; justify-content:flex-start; text-align:left; padding:18px 20px; border-radius:16px; background:#0b261b; border:1px solid #1c4132; color:white; gap:16px }
+.story-tab:hover { background:#113526; border-color:#2c634c }
+.story-tab.active { background:#133d2c; border-color:var(--lime); box-shadow:0 12px 28px -16px #c1f77655 }
+.story-tab .tab-num { font:700 13px/1 monospace; color:var(--lime); min-width:24px }
+.story-tab strong { display:block; font-size:17px }
+.story-tab small { color:#b2c9be; font-weight:400 }
+.story-tab svg { margin-left:auto; color:var(--lime) }
+
+/* Categories v2 */
+.categories-v2 { padding-block:clamp(56px,7vw,88px) }
+.products-v2 a { background:white; border:1px solid var(--line); transition:transform .25s ease, box-shadow .25s ease, background .25s ease }
+.products-v2 a:hover { transform:translateY(-4px); box-shadow:0 18px 34px -20px #07281e55; background:#f2f8f4 }
+.products-v2 small { margin-top:4px; text-align:center }
+
+/* Nagpur Network Section */
+.network-band { background:#eef4f0; border-block:1px solid var(--line); padding-block:clamp(56px,7vw,92px) }
+.network-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center }
+.network-copy h2 { font-size:clamp(28px,3vw,42px); margin-bottom:14px }
+.network-copy p { color:var(--muted); font-size:16px; line-height:1.6; max-width:48ch }
+.supplier-pills { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 24px }
+.sup-pill { display:inline-flex; flex-direction:column; padding:8px 12px; border-radius:10px; background:white; border:1px solid var(--line); color:var(--ink); font-size:13px; font-weight:600; transition:transform .18s, border-color .18s }
+.sup-pill small { font-size:11px; text-transform:capitalize; font-weight:400 }
+.sup-pill:hover { transform:translateY(-2px); border-color:var(--green); color:var(--green) }
+.network-note { display:block; margin-top:14px; font-size:12px }
+
+.network-stage { position:relative; aspect-ratio:420/340; background:#072217; border-radius:20px; border:1px solid #1c4736; overflow:hidden; box-shadow:0 24px 48px -24px #04170f99 }
+.network-svg { position:absolute; inset:0; width:100%; height:100% }
+.net-lines line { stroke:#c1f77666; stroke-width:1.6; stroke-dasharray:5 5; animation:netDash 16s linear infinite }
+.net-ring { fill:none; stroke:#ffffff1a; stroke-width:1 }
+.net-ring.r2 { stroke-dasharray:4 6 }
+@keyframes netDash { to { stroke-dashoffset:-160 } }
+.net-node { position:absolute; transform:translate(-50%,-50%); padding:6px 10px; border-radius:999px; background:#0e3324ee; border:1px solid #2e674f; color:#e6f2ec; font-size:11px; font-weight:600; white-space:nowrap }
+.net-node.hub { left:50%; top:50%; padding:10px 14px; background:var(--lime); color:#072217; border-color:white; text-align:center; box-shadow:0 0 0 10px #c1f77624 }
+.net-node.hub small { display:block; font-size:10px; color:#0b2c1e }
+.net-node.n1 { left:25%; top:22% }
+.net-node.n2 { left:76%; top:20% }
+.net-node.n3 { left:82%; top:53% }
+.net-node.n4 { left:70%; top:82% }
+.net-node.n5 { left:23%; top:77% }
+.net-node.n6 { left:16%; top:48% }
+
+/* How it works v2 */
+.guide-v2 { background:white; padding-block:clamp(40px,5vw,68px) }
+.vertical-label { font:700 12px/1 monospace; letter-spacing:.14em; color:var(--muted) }
+.steps-v2 { margin-top:28px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+.step-card { padding:28px; border-radius:18px; background:#f7faf8; border:1px solid var(--line); transition:transform .24s ease, border-color .24s ease }
+.step-card:hover { transform:translateY(-3px); border-color:var(--green) }
+.step-num { display:inline-block; font:800 13px/1 monospace; color:var(--green); background:#e3f1e9; padding:6px 10px; border-radius:999px; margin-bottom:16px }
+.step-card svg { display:block; width:26px; height:26px; color:var(--green); margin-bottom:12px }
+.step-card h3 { font-size:21px; margin-bottom:8px }
+.step-card p { color:var(--muted); font-size:15px; line-height:1.55 }
+
+/* Final CTA */
+.final-cta { padding:clamp(48px,6vw,84px) 0 }
+.final-cta-box { background:radial-gradient(circle at 80% 20%,#144d35 0%,#062016 70%); color:white; border-radius:24px; padding:clamp(32px,5vw,64px); text-align:center; display:flex; flex-direction:column; align-items:center }
+.final-cta-box .chapter-tag { color:var(--lime) }
+.final-cta-box h2 { font-size:clamp(28px,3.6vw,48px); max-width:20ch; color:white; margin-bottom:14px }
+.final-cta-box p { color:#cfe0d8; max-width:48ch; font-size:16px }
+.final-cta-box .actions { justify-content:center; margin-top:28px }
+.final-cta-box .outline { color:white; border-color:#ffffff55 }
+
+@media(max-width:900px) {
+  .story-bento,.network-grid,.steps-v2 { grid-template-columns:1fr }
+  .hero-fallback-art { opacity:.18; right:-16%; width:80% }
+  .vertical-label { display:none }
+}
+@media(max-width:600px) {
+  .hero-chapters { gap:14px }
+  .net-node { font-size:10px; padding:4px 8px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .reveal { opacity:1; transform:none; transition:none }
+  .net-lines line { animation:none }
+}
