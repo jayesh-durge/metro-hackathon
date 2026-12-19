@@ -1,5 +1,6 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
 import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
 
 function makeMetal(color = 0xd2d8de, roughness = 0.24, metalness = 0.88) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -565,6 +566,10 @@ export function mountExplorer3D({ canvas, hotspotLayer, item, meta, onSelectHots
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.85;
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
   const defaultCamPos = new THREE.Vector3(0.4, 1.35, 3.65);
   camera.position.copy(defaultCamPos);
@@ -757,6 +762,8 @@ export function mountExplorer3D({ canvas, hotspotLayer, item, meta, onSelectHots
       cancelAnimationFrame(rafId);
       ro.disconnect();
       controls.dispose();
+      envTex.dispose();
+      pmrem.dispose();
       scene.traverse(obj => {
         if (obj.geometry) obj.geometry.dispose();
         if (obj.material) {
