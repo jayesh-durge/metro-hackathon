@@ -9,6 +9,7 @@ npm-debug.log*
 *.log
 coverage/
 web/deploy-config.js
+dist/
 
 # OS files
 .DS_Store

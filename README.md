@@ -15,7 +15,7 @@ Open http://localhost:3000. The demo stores data in memory, so restarting the se
 ## Deploy frontend on Vercel and API on Render
 
 1. Create a Render **Web Service** from this repository. Render can use [`render.yaml`](render.yaml); set `CORS_ORIGINS` to your Vercel site origin, for example `https://your-project.vercel.app` (comma-separate origins if you use a preview/custom domain). The API starts with `npm start`.
-2. Create a Vercel project from the same repository. The included [`vercel.json`](vercel.json) builds and serves the static site from `web/`.
+2. Create a Vercel project from the same repository. The included [`vercel.json`](vercel.json) builds the static site from `web/` into `dist/` and serves that output.
 3. In Vercel project settings, add `PARTS_API_URL` with the Render service base URL, such as `https://your-api.onrender.com` (no `/api` suffix). Set it for Production and Preview as needed, then redeploy so the static build embeds it.
 4. If you change the Vercel domain, update Render's `CORS_ORIGINS` to match exactly, including `https://` and excluding a trailing slash. The API responds to preflight requests and only grants browser access to listed origins.
 
