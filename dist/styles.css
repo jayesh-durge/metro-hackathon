@@ -179,24 +179,63 @@ small { display:block; margin-top:4px }
 }
 
 /* Local demo access */
-.access { display:grid; grid-template-columns:44% 1fr; max-width:1040px; margin:56px auto }
-.art { background:linear-gradient(#01140e 8%,transparent 26% 74%,#01140e 92%),url('/bearing.png') 85% center / 286% auto no-repeat,#01140e }
-.access section { padding:clamp(24px,4vw,64px) }
-.access h1 { font-size:44px; margin:16px 0 }
+.access { max-width:980px; margin:48px auto; border-radius:20px; box-shadow:0 24px 60px -24px #06241838 }
+.access-stage { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:560px; background:white; overflow:hidden }
+.access-pane { padding:clamp(28px,4vw,52px); display:flex; flex-direction:column; justify-content:center; transition:opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1) }
+.access[data-mode=demo] .pane-signin { opacity:0; pointer-events:none; transform:translateX(18px) }
+.access[data-mode=signin] .pane-demo { opacity:0; pointer-events:none; transform:translateX(-18px) }
+.access h1 { font-size:clamp(30px,3.2vw,40px); margin:12px 0 8px }
 .access p { color:var(--muted) }
 .access button { width:100% }
-.access section>a { display:block; margin:16px 0 32px; text-align:center; text-decoration:underline; text-underline-offset:4px; font-weight:600 }
-.identity { display:flex; align-items:center; flex-wrap:wrap; gap:12px; border-block:1px solid var(--line); margin:24px 0; padding:20px 0 }
+.access .switch-link { display:block; margin:16px 0 20px; text-align:center; text-decoration:underline; text-underline-offset:4px; font-weight:600 }
+.identity { display:flex; align-items:center; flex-wrap:wrap; gap:12px; border-block:1px solid var(--line); margin:20px 0; padding:16px 0 }
 .identity small { font-weight:400 }
-.access input { margin-top:8px }
-.access input+label { margin-top:16px }
+.access .field { position:relative; margin-top:8px }
+.access .field svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none }
+.access .field input { padding-left:42px; margin-top:0 }
+.access label+label,.access .field+label { margin-top:16px }
+.access form button { margin-top:8px; border-radius:10px }
+.access-wave { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden }
+.wave-svg { position:absolute; inset:0; width:100%; height:100%; display:block }
+.orb { position:absolute; border-radius:50%; background:radial-gradient(circle at 32% 28%,#c1f77655,#1d6b4b88 52%,#041b12cc); box-shadow:inset -12px -16px 28px #02110b88,0 18px 38px #02120b44; transition:transform .7s cubic-bezier(.22,1,.36,1), opacity .4s ease }
+.orb-1 { width:170px; height:170px; bottom:56px; left:34% }
+.orb-2 { width:92px; height:92px; bottom:-24px; right:4% }
+.orb-3 { width:64px; height:64px; top:38px; left:52%; opacity:.6 }
+.access[data-mode=demo] .orb-1 { transform:translate(200px,-12px) scale(.92) }
+.access[data-mode=demo] .orb-2 { transform:translate(-40px,-10px) }
+.access[data-mode=demo] .orb-3 { transform:translate(180px,10px) }
+.access[data-mode=signin] .orb-1 { transform:translate(-190px,12px) scale(1.06) }
+.access[data-mode=signin] .orb-2 { transform:translate(-490px,-8px) }
+.access[data-mode=signin] .orb-3 { transform:translate(-260px,0) }
+.wave-copy { position:absolute; top:0; bottom:0; width:46%; padding:clamp(28px,4vw,48px); display:flex; flex-direction:column; justify-content:center; color:white; transition:opacity .32s ease, transform .52s cubic-bezier(.22,1,.36,1) }
+.copy-for-demo { right:0; align-items:flex-start }
+.copy-for-signin { left:0; align-items:flex-start }
+.access[data-mode=demo] .copy-for-signin { opacity:0; transform:translateX(-28px); pointer-events:none }
+.access[data-mode=demo] .copy-for-demo { opacity:1; transform:translateX(0); pointer-events:auto }
+.access[data-mode=signin] .copy-for-demo { opacity:0; transform:translateX(28px); pointer-events:none }
+.access[data-mode=signin] .copy-for-signin { opacity:1; transform:translateX(0); pointer-events:auto }
+.wave-brand { display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:15px; color:#d7ece1; margin-bottom:28px }
+.wave-brand svg { width:22px; height:22px; color:var(--lime) }
+.wave-copy h2 { font-size:clamp(28px,3vw,38px); letter-spacing:-.03em; text-transform:uppercase; color:white; line-height:1.08 }
+.wave-kicker { margin-top:10px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lime) }
+.wave-copy p { margin-top:12px; color:#d0e2d8; font-size:14px; max-width:30ch }
+.wave-btn { margin-top:24px; width:auto!important; min-height:44px; padding:10px 20px; border-radius:999px; background:#ffffff18; border:1px solid #ffffff55; color:white; font-size:14px }
+.wave-btn:hover { background:var(--lime); color:#0b261b; border-color:var(--lime) }
 .stats a:focus-visible,summary:focus-visible,.line:focus-visible { outline-offset:-4px }
 nav a { min-height:44px }
 @media(min-width:881px) { nav a { height:100% } }
 @media(max-width:880px) {
-  .access { max-width:540px; display:block; margin:32px auto }
-  .art { display:none }
-  .access h1 { font-size:36px }
+  .access { max-width:540px; margin:32px auto }
+  .access-stage { display:block; min-height:0 }
+  .access-wave { display:none }
+  .access[data-mode=demo] .pane-signin,
+  .access[data-mode=signin] .pane-demo { display:none }
+  .access[data-mode=demo] .pane-demo,
+  .access[data-mode=signin] .pane-signin { opacity:1; transform:none; pointer-events:auto }
+  .access h1 { font-size:34px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .access-pane,.orb,.wave-copy { transition:none }
 }
 
 /* Public site */

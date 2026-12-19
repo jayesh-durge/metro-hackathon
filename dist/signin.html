@@ -13,24 +13,73 @@
   <a class="skip" href="#main">Skip to content</a>
   <header></header>
   <main id="main">
-    <div class="wrap access panel">
-      <div class="art" aria-hidden="true"></div>
-      <section>
-        <span class="inline"><i data-icon="pin"></i> Nagpur pilot</span>
-        <h1>Sign in</h1>
-        <p>Use the sample email and PIN below. Please leave personal credentials out of this demo.</p>
-        <div class="identity mono">demo@partssos.example · PIN 6205</div>
-        <form autocomplete="off">
-          <label for="email">Demo email</label>
-          <input id="email" type="email" required autocomplete="off" placeholder="demo@partssos.example">
-          <label for="pin">Demo PIN</label>
-          <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Four digits" autocomplete="off">
-          <p role="alert"></p>
-          <button>Sign in <i data-icon="arrow"></i></button>
-        </form>
-        <a href="/login.html">Use one-click demo login</a>
-        <p class="muted">Demo only. This tab remembers your sign-in. All demo users share the same requests.</p>
-      </section>
+    <div class="wrap access panel" data-mode="signin">
+      <div class="access-stage">
+        <section class="access-pane pane-demo" aria-label="Demo login">
+          <span class="inline"><i data-icon="pin"></i> Nagpur pilot</span>
+          <h1>Demo login</h1>
+          <p>Open the dashboard as a member of the maintenance team.</p>
+          <div class="identity"><span class="tile"><i data-icon="supplier"></i></span>
+            <strong>Hingna Engineering Works<small>Demo factory · Nagpur</small></strong>
+          </div>
+          <button id="enter">Continue as demo user <i data-icon="arrow"></i></button>
+          <a class="switch-link" href="/signin.html" data-switch="signin">Sign in with the sample account</a>
+          <p class="muted">Demo only. This tab remembers your sign-in. All demo users share the same requests.</p>
+        </section>
+
+        <section class="access-pane pane-signin" aria-label="Sign in">
+          <span class="inline"><i data-icon="pin"></i> Nagpur pilot</span>
+          <h1>Sign in</h1>
+          <p>Use the sample email and PIN below. Please leave personal credentials out of this demo.</p>
+          <div class="identity mono">demo@partssos.example · PIN 6205</div>
+          <form autocomplete="off">
+            <label for="email">Demo email</label>
+            <div class="field">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              <input id="email" type="email" required autocomplete="off" placeholder="demo@partssos.example">
+            </div>
+            <label for="pin">Demo PIN</label>
+            <div class="field">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+              <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Four digits" autocomplete="off">
+            </div>
+            <p role="alert"></p>
+            <button>Sign in <i data-icon="arrow"></i></button>
+          </form>
+          <a class="switch-link" href="/login.html" data-switch="demo">Use one-click demo login</a>
+          <p class="muted">Demo only. This tab remembers your sign-in. All demo users share the same requests.</p>
+        </section>
+
+        <div class="access-wave" aria-hidden="true">
+          <svg class="wave-svg" viewBox="0 0 1000 560" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#052116"/>
+                <stop offset="55%" stop-color="#0d3d2a"/>
+                <stop offset="100%" stop-color="#176144"/>
+              </linearGradient>
+            </defs>
+            <path class="wave-path" fill="url(#waveGrad)"/>
+          </svg>
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="wave-copy copy-for-demo">
+            <span class="wave-brand"><i data-icon="tool"></i> PartsSOS</span>
+            <h2>Hello, Engineer</h2>
+            <div class="wave-kicker">Start your plant's first request</div>
+            <p>Jump straight into the Hingna Engineering Works workspace or switch to sample PIN sign-in.</p>
+            <button type="button" class="wave-btn" data-switch="signin">Sign in with PIN <i data-icon="arrow"></i></button>
+          </div>
+          <div class="wave-copy copy-for-signin">
+            <span class="wave-brand"><i data-icon="tool"></i> PartsSOS</span>
+            <h2>Welcome back</h2>
+            <div class="wave-kicker">Your supplier network, in one place</div>
+            <p>Track active part requests, compare Nagpur supplier quotes, and confirm urgent dispatches.</p>
+            <button type="button" class="wave-btn" data-switch="demo">One-click demo login <i data-icon="arrow"></i></button>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
   <footer><div class="wrap row"><strong>PartsSOS</strong><span>Nagpur pilot · Fictional suppliers and simulated quotes</span></div></footer>
