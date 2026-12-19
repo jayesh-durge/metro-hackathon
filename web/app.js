@@ -46,7 +46,7 @@ function header() {
   document.body.classList.toggle('workspace', inside);
   document.body.classList.toggle('landing', ['/', '/index.html'].includes(current));
   const pages = inside ? workspace : {
-    '/catalog.html':['Catalogue'], '/suppliers.html':['Suppliers'], '/#how':['How it works'], '/dashboard.html':['Dashboard']
+    '/catalog.html':['Catalogue'], '/suppliers.html':['Suppliers'], '/#how':['How it works'], '/dashboard.html':['Dashboard'], '/simulation.html':['3D Metro Simulation']
   };
   const links = Object.entries(pages).map(([href,[label,symbol]]) =>
     '<a href="' + href + '" ' + (current === href ? 'aria-current="page"' : '') + '>' +

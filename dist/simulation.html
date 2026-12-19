@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D Metro Engineering Simulation · PartsSOS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/deploy-config.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/simulation-data.js"></script>
+  <script defer src="/simulation.js"></script>
+</head>
+<body class="landing sim-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header></header>
+  <main id="main" class="sim-main">
+    <div class="sim-viewport" id="sim-viewport">
+      <canvas id="sim-canvas" aria-label="Interactive 3D Metro Engineering Simulation"></canvas>
+      <div id="sim-hotspots" class="sim-hotspots"></div>
+
+      <div id="sim-loading" class="sim-loading">
+        <strong>Loading 3D Metro Ecosystem…</strong>
+        <div class="sim-progress"><span id="sim-progress-bar"></span></div>
+      </div>
+
+      <div id="sim-fallback" class="sim-fallback" hidden>
+        <h2>3D WebGL Simulation Unavailable</h2>
+        <p>Your browser or device does not support WebGL. You can still browse all 8 components and their specifications in the Parts Catalogue.</p>
+        <a class="btn lime" href="/catalog.html">Open Parts Catalogue <i data-icon="arrow"></i></a>
+      </div>
+
+      <!-- Top Scene Bar -->
+      <div class="sim-top-bar">
+        <div class="sim-scenes" id="sim-scene-tabs" role="tablist" aria-label="Simulation scenes"></div>
+        <div class="sim-mode-switch">
+          <button type="button" class="sim-pill active" id="mode-guided">Guided</button>
+          <button type="button" class="sim-pill" id="mode-free">Free explore</button>
+        </div>
+      </div>
+
+      <!-- Story Overlay Card -->
+      <section class="sim-story-card" id="sim-story-card" aria-live="polite">
+        <span class="chapter-tag" id="story-tag"></span>
+        <h1 id="story-title"></h1>
+        <p id="story-text"></p>
+        <div id="story-chips" class="sim-story-chips"></div>
+        <div class="sim-story-nav">
+          <button type="button" class="sim-btn" id="prev-scene">← Previous</button>
+          <button type="button" class="sim-btn primary" id="next-scene">Next scene →</button>
+          <a class="btn lime" id="final-catalog-cta" href="/catalog.html" hidden>Explore the Complete Parts Catalogue <i data-icon="arrow"></i></a>
+        </div>
+      </section>
+
+      <!-- Bottom Control Dock -->
+      <div class="sim-dock" role="toolbar" aria-label="Simulation controls">
+        <button type="button" class="sim-ctrl" id="ctrl-pause">Pause</button>
+        <button type="button" class="sim-ctrl" id="ctrl-slow">Slow-mo</button>
+        <button type="button" class="sim-ctrl" id="ctrl-explode">Explode / Cutaway</button>
+        <button type="button" class="sim-ctrl warn" id="ctrl-fail">Simulate failure</button>
+        <button type="button" class="sim-ctrl" id="ctrl-rotate">Auto-rotate</button>
+        <button type="button" class="sim-ctrl" id="ctrl-reset">Reset camera</button>
+        <button type="button" class="sim-ctrl" id="ctrl-fs">Fullscreen</button>
+      </div>
+
+      <!-- Component Inspector Drawer -->
+      <aside class="sim-drawer" id="sim-drawer" hidden aria-label="Component details">
+        <div class="sim-drawer-head">
+          <div>
+            <span class="badge" id="drawer-cat"></span>
+            <h2 id="drawer-name"></h2>
+          </div>
+          <button type="button" id="drawer-close" class="sim-close" aria-label="Close panel">✕</button>
+        </div>
+
+        <div class="sim-drawer-tabs" role="tablist">
+          <button type="button" class="sim-tab active" data-tab="engineering">Engineering View</button>
+          <button type="button" class="sim-tab" data-tab="catalogue">Catalogue View</button>
+        </div>
+
+        <div id="tab-engineering" class="sim-drawer-body">
+          <div class="drawer-sec"><h3>Component function</h3><p id="eng-func"></p></div>
+          <div class="drawer-sec"><h3>How it works <span class="badge">Illustrative</span></h3><p id="eng-works"></p></div>
+          <div class="drawer-sec"><h3>Potential metro application</h3><p id="eng-metro"></p></div>
+          <div class="drawer-sec"><h3>Why it matters</h3><p id="eng-matters"></p></div>
+          <div class="drawer-sec warn-box"><h3>Failure &amp; maintenance considerations</h3><p id="eng-failure"></p></div>
+        </div>
+
+        <div id="tab-catalogue" class="sim-drawer-body" hidden>
+          <div class="info-meta" id="cat-meta"></div>
+          <dl class="spec-list" id="cat-specs"></dl>
+          <div class="sim-drawer-cta">
+            <a class="btn lime" id="cat-request-btn" href="/new.html">Request part <i data-icon="arrow"></i></a>
+            <a class="btn outline dark" id="cat-link-btn" href="/catalog.html">View in Catalogue</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sim-disclosure">
+      <strong>Disclosure:</strong> Illustrative engineering simulation. Actual Metro equipment configurations, component specifications, and approved applications vary by system and OEM. Always verify suitability against official engineering documentation.
+    </div>
+  </main>
+</body>
+</html>
