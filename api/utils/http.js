@@ -17,6 +17,27 @@ function sendOptions(res) {
 }
 
 function readBody(req, maxBytes = 1_000_000) {
+  if (req.body !== undefined) {
+    if (typeof req.body === 'string') {
+      if (!req.body.trim()) {
+        return Promise.resolve({});
+      }
+      try {
+        const parsed = JSON.parse(req.body);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return Promise.reject(new ValidationError('Request body must be a JSON object'));
+        }
+        return Promise.resolve(parsed);
+      } catch {
+        return Promise.reject(new ValidationError('Body must be valid JSON'));
+      }
+    }
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      return Promise.reject(new ValidationError('Request body must be a JSON object'));
+    }
+    return Promise.resolve(req.body);
+  }
+
   return new Promise((resolve, reject) => {
     let body = '';
     let settled = false;
