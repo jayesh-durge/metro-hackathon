@@ -6,6 +6,8 @@ function loadConfig(env = process.env) {
 
   return {
     port,
+    corsOrigins: String(env.CORS_ORIGINS || 'http://localhost:3000')
+      .split(',').map((origin) => origin.trim().replace(/\/$/, '')).filter(Boolean),
     maxBodyBytes: 1_000_000,
     radiusPolicy: loadRadiusPolicy(env),
     demoTimeOffsetMs: parseNonNegativeEnv(env.DEMO_TIME_OFFSET_MS, 0),

@@ -26,7 +26,8 @@ function escapeHtml(value) {
 }
 
 async function api(path, body) {
-  const response = await fetch('/api/' + path, body === undefined ? {} : {
+  const base = (window.PARTS_API_URL || '').replace(/\/$/, '');
+  const response = await fetch(base + '/api/' + path, body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   });
   const data = await response.json();

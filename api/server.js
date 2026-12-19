@@ -44,6 +44,16 @@ function createApp(overrides = {}) {
   }
 
   const server = http.createServer(async (req, res) => {
+    const requestOrigin = String(req.headers.origin || '').replace(/\/$/, '');
+    if (requestOrigin && config.corsOrigins.includes(requestOrigin)) {
+      res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+      res.setHeader('Vary', 'Origin');
+    }
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Max-Age', '86400');
+    }
     let url;
     try {
       url = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));

@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "Hyperlocal spare-parts request and supplier matching demo",
-  "scripts": { "start": "node api/server.js" },
+  "scripts": {
+    "start": "node api/server.js",
+    "build": "node scripts/build-frontend.js"
+  },
   "engines": { "node": ">=18" }
 }

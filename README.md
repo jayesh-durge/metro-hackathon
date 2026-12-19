@@ -12,6 +12,21 @@ npm start
 
 Open http://localhost:3000. The demo stores data in memory, so restarting the server resets it.
 
+## Deploy frontend on Vercel and API on Render
+
+1. Create a Render **Web Service** from this repository. Render can use [`render.yaml`](render.yaml); set `CORS_ORIGINS` to your Vercel site origin, for example `https://your-project.vercel.app` (comma-separate origins if you use a preview/custom domain). The API starts with `npm start`.
+2. Create a Vercel project from the same repository. The included [`vercel.json`](vercel.json) builds and serves the static site from `web/`.
+3. In Vercel project settings, add `PARTS_API_URL` with the Render service base URL, such as `https://your-api.onrender.com` (no `/api` suffix). Set it for Production and Preview as needed, then redeploy so the static build embeds it.
+4. If you change the Vercel domain, update Render's `CORS_ORIGINS` to match exactly, including `https://` and excluding a trailing slash. The API responds to preflight requests and only grants browser access to listed origins.
+
+`PARTS_API_URL` is a public browser setting, not a secret. `CORS_ORIGINS` is a server setting. For local single-server use, leave `PARTS_API_URL` empty; the browser calls the same-origin `/api` path.
+
+### Database and credentials
+
+The current demo does **not** connect to a database. Requests are held in process memory and reset when Render restarts or sleeps. There is no database environment variable to fill in yet; setting a MongoDB/Postgres URL by itself will not make data persistent. To prepare credentials for a future database adapter, create a database/project with a provider such as [MongoDB Atlas](https://www.mongodb.com/atlas) or [Neon](https://neon.tech/), create a least-privilege database user, allow the Render service to connect, and copy its connection URL into a server-only Render environment variable (for example `DATABASE_URL`). Never put database credentials in Vercel or frontend code. The adapter/schema still needs to be implemented before that URL is used.
+
+Optional AI extraction settings are `PARTS_AI_URL`, `PARTS_AI_KEY`, and `PARTS_AI_MODEL`. Get these from the AI provider account whose API you intend to call; `PARTS_AI_KEY` is secret and belongs only in Render environment settings. Leave them blank to use offline extraction. `DEMO_TIME_OFFSET_MS` can adjust demo time and `PORT` is supplied by Render automatically.
+
 ## 2-minute demo walkthrough
 
 1. Select **Request a part** on the home page and enter `SKF 6205-2RS bearing, line 2 stopped, need within 2 hours`.
